@@ -4,6 +4,7 @@
 		<TargetFramework>net10.0-windows</TargetFramework>
 		<LangVersion>latest</LangVersion>
 		<UseWindowsForms>true</UseWindowsForms>
+		<RollForward>LatestMinor</RollForward>
 	</PropertyGroup>
 
 	<ItemGroup>

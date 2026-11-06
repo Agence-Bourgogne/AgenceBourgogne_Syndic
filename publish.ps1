@@ -252,7 +252,7 @@ Write-Host "======================================"
     /t:Build `
     /p:Configuration=$configuration `
     /p:RuntimeIdentifier=$runtime `
-    /p:SelfContained=false `
+    /p:SelfContained=true `
     /p:RestoreIgnoreFailedSources=false
 
 if ($LASTEXITCODE -ne 0) {
@@ -272,7 +272,7 @@ Write-Host "======================================"
     /t:Publish `
     /p:Configuration=$configuration `
     /p:RuntimeIdentifier=$runtime `
-    /p:SelfContained=false `
+    /p:SelfContained=true `
     /p:PublishSingleFile=true `
     /p:IncludeNativeLibrariesForSelfExtract=true `
     /p:DebugType=None `

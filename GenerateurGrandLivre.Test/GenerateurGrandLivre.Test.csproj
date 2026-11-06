@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+	  <RollForward>LatestMinor</RollForward>
 	  <PreserveCompilationContext>true</PreserveCompilationContext>
   </PropertyGroup>
 

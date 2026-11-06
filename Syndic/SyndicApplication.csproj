@@ -19,7 +19,7 @@
 		<AssemblyTitle>EspaceSyndic</AssemblyTitle>
 		<Product>EspaceSyndic</Product>
 
-		<Version>3.0.0</Version>
+		<Version>3.0.1</Version>
 		<AssemblyVersion>$(Version)</AssemblyVersion>
 		<FileVersion>$(Version)</FileVersion>
 		<InformationalVersion>$(Version)</InformationalVersion>
@@ -27,6 +27,8 @@
 		<Company>Atelier Logiciel Sandré</Company>
 		<Product>Gestion de Copropriétés Agence Bourgogne</Product>
 		<Authors>Enzo Sandré</Authors>
+
+		<RollForward>LatestMinor</RollForward>
 
 		<!--Required by RazorLight in GenerateurGrandLivre-->
 		<PreserveCompilationContext>true</PreserveCompilationContext>
