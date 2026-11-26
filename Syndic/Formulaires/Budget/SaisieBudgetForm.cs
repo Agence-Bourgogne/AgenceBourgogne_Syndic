@@ -323,27 +323,21 @@ public partial class SaisieBudgetForm : Form
         var dgv = (DataGridView)sender;
         var col = dgv.Columns[e.ColumnIndex];
 
-        try
-        {
-            if (col.Name == "statut_budget")
-                if (dgv[e.ColumnIndex, e.RowIndex].Value.ToString() != "")
-                {
-                    var statut = (GlobalConstantes.StatutBudget)dgv[e.ColumnIndex, e.RowIndex].Value;
-                    e.Value = statut.ToString().Replace("_", " ");
-                    e.FormattingApplied = true;
-                }
+        if (col.Name == "statut_budget")
+            if (dgv[e.ColumnIndex, e.RowIndex].Value.ToString() != "")
+            {
+                var statut = (GlobalConstantes.StatutBudget)dgv[e.ColumnIndex, e.RowIndex].Value;
+                e.Value = statut.ToString().Replace("_", " ");
+                e.FormattingApplied = true;
+            }
 
-            if (col.Name == "statut")
-                if (dgv[e.ColumnIndex, e.RowIndex].Value.ToString() != "")
-                {
-                    var statut = (GlobalConstantes.StatutExercice)dgv[e.ColumnIndex, e.RowIndex].Value;
-                    e.Value = statut.ToString().Replace("_", " ");
-                    e.FormattingApplied = true;
-                }
-        }
-        catch (Exception)
-        {
-        }
+        if (col.Name == "statut")
+            if (dgv[e.ColumnIndex, e.RowIndex].Value.ToString() != "")
+            {
+                var statut = (GlobalConstantes.StatutExercice)dgv[e.ColumnIndex, e.RowIndex].Value;
+                e.Value = statut.ToString().Replace("_", " ");
+                e.FormattingApplied = true;
+            }
     }
 
     private void dataGridViewExercice_SelectionChanged(object sender, EventArgs e)

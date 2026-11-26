@@ -280,13 +280,8 @@ public partial class FicheRepartLot : Form
                     entite.reference = $"{entite.ligne}{entite.colonne}";
                     if (cell.Value == null || cell.Value.Equals(""))
                         entite.valeur = 0;
-                    try
-                    {
-                        entite.valeur = Convertir.ToInt(cell.Value);
-                    }
-                    catch (Exception)
-                    {
-                    }
+
+                    entite.valeur = Convertir.ToInt(cell.Value);
 
                     controller.InsertOrUpdate(entite);
                 }

@@ -176,18 +176,12 @@ public partial class RetardsPaiementsForm : Form
         var dgv = (DataGridView)sender;
         var col = dgv.Columns[e.ColumnIndex];
 
-        try
-        {
-            if (col.Name == "mise_en_demeure")
-                if (dgv["type_relance", e.RowIndex].Value.ToString() != "")
-                {
-                    var type_retard = (int)dgv["type_relance", e.RowIndex].Value;
-                    setLineColor(type_retard, e.RowIndex);
-                }
-        }
-        catch (Exception)
-        {
-        }
+        if (col.Name == "mise_en_demeure")
+            if (dgv["type_relance", e.RowIndex].Value.ToString() != "")
+            {
+                var type_retard = (int)dgv["type_relance", e.RowIndex].Value;
+                setLineColor(type_retard, e.RowIndex);
+            }
     }
 
     private void setLineColor(int type_retard, int rowIndex)

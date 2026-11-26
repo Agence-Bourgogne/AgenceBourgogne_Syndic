@@ -153,26 +153,26 @@ public class LotDescriptionController : AbstractBaseController<LotDescriptionEnt
 
     public DataTable getComboListeLotCoproprietaires(ImmeubleEntite immeuble, CoproprietaireEntite copro = null)
     {
-        if (immeuble == null) // || copro == null)
+        if (immeuble == null)
             return null;
+
         var cmd = "select l.id, l.numero_lot as reference, concat(l.numero_lot, ' - ', c.nom, ' ', c.prenom ) as nom ";
         cmd += $" from {getSchema()}.lot_description l";
         cmd += $" join  {getSchema()}.coproprietaire c on c.id = l.coproprietaire_id ";
-        //            cmd += String.Format(" ";
         cmd += " where l.immeuble_id = @immeuble_id and c.statut = @statut_actif";
+
         if (copro != null)
             cmd += $" and and c.id = '{copro.id}'";
 
         cmd += " order by 2";
+
         var parameters = new List<NpgsqlParameter>
         {
             new("@immeuble_id", immeuble.id),
             new("@statut_actif", (int)GlobalConstantes.StatutData.Actif)
         };
 
-        return
-            getResultSQL(cmd,
-                parameters); //new List<NpgsqlParameter> { new NpgsqlParameter("@immeuble_id", immeuble.id) });
+        return getResultSQL(cmd, parameters);
     }
 
     public DataTable getListeLot(string immeuble_id)

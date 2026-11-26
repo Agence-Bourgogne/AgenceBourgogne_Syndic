@@ -122,17 +122,11 @@ public partial class ReleveCompteCoproPrintForm : Form, ICommonChangedListener
                 new("Huissier", Huissier)
             };
 
-            try
-            {
-                reportViewer1.LocalReport.SetParameters(parameters);
+            reportViewer1.LocalReport.SetParameters(parameters);
 
-                sourceData.Sort = "date_reference asc";
-                reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("ReleveCompteCopro", sourceData));
-                reportViewer1.RefreshReport();
-            }
-            catch (Exception)
-            {
-            }
+            sourceData.Sort = "date_reference asc";
+            reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("ReleveCompteCopro", sourceData));
+            reportViewer1.RefreshReport();
         }
     }
 

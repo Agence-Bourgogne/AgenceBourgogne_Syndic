@@ -476,30 +476,18 @@ public static class BaseApplication
 
     public static void CloseOfficeInstance()
     {
-        try
+        if (wrdApp != null)
         {
-            if (wrdApp != null)
-            {
-                wrdApp.Application.Quit(false);
-                wrdApp = null;
-            }
-        }
-        catch (Exception)
-        {
+            wrdApp.Application.Quit(false);
+            wrdApp = null;
         }
 
-        try
+        if (excelApp != null)
         {
-            if (excelApp != null)
-            {
-                var wb = excelApp.Application.ActiveWorkbook;
-                wb?.Close(false);
-                excelApp.Application.Quit();
-                excelApp = null;
-            }
-        }
-        catch (Exception)
-        {
+            var wb = excelApp.Application.ActiveWorkbook;
+            wb?.Close(false);
+            excelApp.Application.Quit();
+            excelApp = null;
         }
     }
 }
