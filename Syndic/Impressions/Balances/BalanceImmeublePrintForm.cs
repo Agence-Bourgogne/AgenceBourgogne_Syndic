@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using CommonProjectsPartners.Common;
 using CommonProjectsPartners.Utils;
 using EspaceSyndic.Formulaires.Immeubles;
+using EspaceSyndic.Utils;
 using Microsoft.Reporting.WinForms;
 using SyndicData.Controller;
 using SyndicData.Entites;
@@ -83,21 +84,30 @@ public partial class BalanceImmeublePrintForm : Form
 
     private void btnRapport_Click(object sender, EventArgs e)
     {
-        reportViewer1.Visible = true;
-        dataGridView.Visible = false;
-
-        var titre = "Balance Règlements Factures";
-        if (cbBalance.SelectedIndex == 1)
-            titre = "Balance Règlements Appels de Fond";
-
-        var reportParams = new ReportParameter[]
+        try
         {
-            new("Titre", titre),
-            new("RefImmeuble", immeuble.reference)
-        };
-        reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("balance", sourceData));
-        reportViewer1.LocalReport.SetParameters(reportParams);
-        reportViewer1.RefreshReport();
+            reportViewer1.Visible = true;
+            dataGridView.Visible = false;
+
+            var titre = "Balance Règlements Factures";
+            if (cbBalance.SelectedIndex == 1)
+                titre = "Balance Règlements Appels de Fond";
+
+            var reportParams = new ReportParameter[]
+            {
+                new("Titre", titre),
+                new("RefImmeuble", immeuble.reference)
+            };
+            reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("balance", sourceData));
+            reportViewer1.LocalReport.SetParameters(reportParams);
+            reportViewer1.RefreshReport();
+        }
+        catch (Exception ex)
+        {
+            ex.DumpWarnUserAndResume();
+        }
+
+
     }
 
 

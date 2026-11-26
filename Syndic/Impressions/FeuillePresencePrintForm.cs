@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Windows.Forms;
 using CommonProjectsPartners.Utils;
 using EspaceSyndic.Formulaires.Immeubles;
+using EspaceSyndic.Utils;
 using Microsoft.Reporting.WinForms;
 using SyndicData.Controller;
 using SyndicData.Entites;
@@ -38,11 +39,19 @@ public partial class FeuillePresencePrintForm : Form
             new("DateAssemblee", dtAssemblee.Value.ToShortDateString())
         };
 
-        reportViewer1.LocalReport.DataSources.Clear();
-        reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("CoproImmeubleDSet",
-            CoproprietaireController.getController().CoproprietaireImmeubleDescription(immeuble.id)));
-        reportViewer1.LocalReport.SetParameters(parameters);
-        reportViewer1.RefreshReport();
+        try
+        {
+            reportViewer1.LoadExplicitlySubReport("FeuillePresence");
+            reportViewer1.LocalReport.DataSources.Clear();
+            reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("CoproImmeubleDSet",
+                CoproprietaireController.getController().CoproprietaireImmeubleDescription(immeuble.id)));
+            reportViewer1.LocalReport.SetParameters(parameters);
+            reportViewer1.RefreshReport();
+        }
+        catch (Exception ex)
+        {
+            ex.DumpWarnUserAndResume();
+        }
     }
 
     private void tbRefImmeuble_Validating(object sender, CancelEventArgs e)

@@ -9,6 +9,7 @@ using CommonProjectsPartners.Utils;
 using EspaceSyndic.Formulaires.Coproprietaire;
 using EspaceSyndic.Formulaires.Exercice;
 using EspaceSyndic.Formulaires.Immeubles;
+using EspaceSyndic.Utils;
 using Microsoft.Reporting.WinForms;
 using SyndicData.Common;
 using SyndicData.Controller;
@@ -297,14 +298,16 @@ public partial class ReleveIndividuelsPrintForm : Form, ICommonChangedListener
             table_appel_fond = OperationController.getController()
                 .getSoldesRelevesIndividuels(immeuble.id, dtDebut.Value, dtFin.Value, true);
             solde_bidon = OperationController.getController().getSoldesBidon();
-            //  LoadReport();
+
+            reportViewer1.LoadExplicitlySubReport("ReleveIndivDetailReport");
+
             CreateReport(tbLot.Text);
 
             reportViewer1.RefreshReport();
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 

@@ -1,8 +1,9 @@
-﻿using System;
-using System.Windows.Forms;
+﻿using EspaceSyndic.Utils;
 using Microsoft.Reporting.WinForms;
 using SyndicData.Common;
 using SyndicData.Controller;
+using System;
+using System.Windows.Forms;
 
 namespace EspaceSyndic.Impressions.Reglement;
 
@@ -28,24 +29,35 @@ public partial class ImprimerListeReglementForm : Form
 
     private void btnRapport_Click(object sender, EventArgs e)
     {
-        var liasse_id = (string)cbLiasse.SelectedValue;
+        var liasseId = (string)cbLiasse.SelectedValue;
 
-        if (string.IsNullOrEmpty(liasse_id))
+        if (string.IsNullOrEmpty(liasseId))
             MessageBox.Show(@"Vous n'avez pas selectionné de liasse");
-        saisieremisechequeBindingSource.DataSource = SaisieReglementController.getController()
-            .GetListeReglementValideFromNature(liasse_id, cbReg.SelectedValue.ToString());
-        reportViewer1.LocalReport.SubreportProcessing += SubreportProcessingEventHandler;
-        reportViewer1.RefreshReport();
+
+        try
+        {
+            reportViewer1.LoadExplicitlySubReport("ListeReglementDetailReport");
+
+            saisieremisechequeBindingSource.DataSource = SaisieReglementController.getController()
+                .GetListeReglementValideFromNature(liasseId, cbReg.SelectedValue!.ToString());
+
+            reportViewer1.LocalReport.SubreportProcessing += SubreportProcessingEventHandler;
+            reportViewer1.RefreshReport();
+        }
+        catch (Exception ex)
+        {
+            ex.DumpWarnUserAndResume();
+        }
     }
 
     private static void SubreportProcessingEventHandler(object sender, SubreportProcessingEventArgs e)
     {
-        var liasse_id = e.Parameters[0].Values[0];
-        var nature_id = e.Parameters[1].Values[0];
+        var liasseId = e.Parameters[0].Values[0];
+        var natureId = e.Parameters[1].Values[0];
         var comptebanque = e.Parameters[2].Values[0];
 
         var source = SaisieReglementController.getController()
-            .GetListeReglementValideFromCompteBanque(liasse_id, nature_id, comptebanque);
+            .GetListeReglementValideFromCompteBanque(liasseId, natureId, comptebanque);
         e.DataSources.Add(new ReportDataSource("detail_operation", source));
     }
 }

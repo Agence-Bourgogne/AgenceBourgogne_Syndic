@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using CommonProjectsPartners.Utils;
 using EspaceSyndic.Formulaires.Exercice;
 using EspaceSyndic.Formulaires.Immeubles;
+using EspaceSyndic.Utils;
 using Microsoft.Reporting.WinForms;
 using Npgsql;
 using SyndicData.Common;
@@ -140,8 +141,21 @@ public partial class ImprimerBilanComptableForm : Form
 
     private void btnRapport_Click(object sender, EventArgs e)
     {
-        CreateReport();
-        reportViewer1.RefreshReport();
+        try
+        {
+            reportViewer1.LoadExplicitlySubReport("CompteGestionGeneralReport");
+            reportViewer1.LoadExplicitlySubReport("ReleveGeneralOperationGestionReport");
+            reportViewer1.LoadExplicitlySubReport("AutreOperationReport");
+            reportViewer1.LoadExplicitlySubReport("CompteExploitationReport");
+            reportViewer1.LoadExplicitlySubReport("SituationTresorerieReport");
+
+            CreateReport();
+            reportViewer1.RefreshReport();
+        }
+        catch (Exception exception)
+        {
+            exception.DumpWarnUserAndResume();
+        }
     }
 
     private void CreateReport()

@@ -20,7 +20,7 @@ namespace EspaceSyndic.Impressions.RetardsPaiements;
 public partial class RetardsPaiementsForm : Form
 {
     private readonly BindingSource sourceData = new();
-    public string immeuble_ref = "";
+    private string immeuble_ref = "";
 
     public RetardsPaiementsForm()
     {
@@ -329,7 +329,7 @@ public partial class RetardsPaiementsForm : Form
             {
                 rowGrid.Cells["relance"].Value = true;
                 rowGrid.Cells["type_relance"].Value = 1;
-                rowGrid.Cells["première_relance"].Value = DateTime.Now.Date;
+                rowGrid.Cells["première_relance"].Value = DateOnly.FromDateTime(DateTime.Now);
                 rowGrid.Cells["seconde_relance"].Value = DBNull.Value;
                 rowGrid.Cells["mise_en_demeure"].Value = DBNull.Value;
                 setLineColor(1, rowGrid.Index);
@@ -348,7 +348,7 @@ public partial class RetardsPaiementsForm : Form
             {
                 rowGrid.Cells["relance"].Value = true;
                 rowGrid.Cells["type_relance"].Value = 2;
-                rowGrid.Cells["seconde_relance"].Value = DateTime.Now.Date;
+                rowGrid.Cells["seconde_relance"].Value = DateOnly.FromDateTime(DateTime.Now);
                 rowGrid.Cells["mise_en_demeure"].Value = DBNull.Value;
                 setLineColor(2, rowGrid.Index);
                 rowGrid.Tag = 1;
@@ -366,7 +366,7 @@ public partial class RetardsPaiementsForm : Form
             {
                 rowGrid.Cells["relance"].Value = true;
                 rowGrid.Cells["type_relance"].Value = 3;
-                rowGrid.Cells["mise_en_demeure"].Value = DateTime.Now.Date;
+                rowGrid.Cells["mise_en_demeure"].Value = DateOnly.FromDateTime(DateTime.Now);
                 rowGrid.Tag = 3;
                 setLineColor(3, rowGrid.Index);
             }

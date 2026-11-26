@@ -8,6 +8,7 @@ using EspaceSyndic.Formulaires.Config;
 using EspaceSyndic.Formulaires.Coproprietaire;
 using EspaceSyndic.Formulaires.Exercice;
 using EspaceSyndic.Formulaires.Immeubles;
+using EspaceSyndic.Utils;
 using Microsoft.Reporting.WinForms;
 using SyndicData.Common;
 using SyndicData.Controller;
@@ -56,9 +57,16 @@ public partial class ImprimerAppelDeFondForm : Form
 
     private void btnPrint_Click(object sender, EventArgs e)
     {
-        CreateReport(tbLot.Text);
-        reportViewer1.RefreshReport();
-        dataGridView.ClearSelection();
+        try
+        {
+            CreateReport(tbLot.Text);
+            reportViewer1.RefreshReport();
+            dataGridView.ClearSelection();
+        }
+        catch (Exception ex)
+        {
+            ex.DumpWarnUserAndResume();
+        }
     }
 
     private void CreateReport(string num_lot = "")
