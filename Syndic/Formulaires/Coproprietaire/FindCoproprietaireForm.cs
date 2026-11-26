@@ -51,9 +51,22 @@ public class FindCoproprietaireForm : FindStdForm
 
     private void AdapteControls()
     {
-        var decal = 168;
-        var size = dataGridView.Size;
-        dataGridView.Size = size with { Width = size.Width + decal };
+        dataGridView.AutoSize = false;
+        dataGridView.Dock = DockStyle.None;
+        dataGridView.Anchor = AnchorStyles.Top
+                              | AnchorStyles.Left
+                              | AnchorStyles.Right;
+
+        // Les colonnes se partagent la largeur disponible
+        dataGridView.AutoSizeColumnsMode =
+            DataGridViewAutoSizeColumnsMode.Fill;
+
+        dataGridView.ScrollBars = ScrollBars.Both;
+
+        dataGridView.Width = dataGridView.Parent!.ClientSize.Width
+                             - dataGridView.Left
+                             - 12;
+
         dataGridView.TabIndex = 6;
         valid.TabIndex = 7;
         cancel.TabIndex = 8;
@@ -107,7 +120,6 @@ public class FindCoproprietaireForm : FindStdForm
         // FindCoproprietaireForm
         // 
         AutoScaleDimensions = new SizeF(6F, 13F);
-        AutoSize = true;
         ClientSize = new Size(577, 455);
         Controls.Add(tbGerant);
         Controls.Add(label3);

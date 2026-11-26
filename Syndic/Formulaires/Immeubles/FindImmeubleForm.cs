@@ -22,4 +22,31 @@ internal class FindImmeubleForm : FindStdForm
         source = controller.GetFindList(filter);
         base.FillListFromFilter(filter);
     }
+
+    private void InitializeComponent()
+    {
+        panel1.SuspendLayout();
+        SuspendLayout();
+        // 
+        // panel1
+        // 
+        panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        panel1.Dock = DockStyle.Bottom;
+        panel1.Location = new System.Drawing.Point(0, 439);
+        panel1.Size = new System.Drawing.Size(458, 40);
+        // 
+        // btnEnter
+        // 
+        btnEnter.Size = new System.Drawing.Size(0, 27);
+        // 
+        // FindImmeubleForm
+        // 
+        AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+        ClientSize = new System.Drawing.Size(458, 479);
+        Name = "FindImmeubleForm";
+        panel1.ResumeLayout(false);
+        ResumeLayout(false);
+        PerformLayout();
+
+    }
 }
