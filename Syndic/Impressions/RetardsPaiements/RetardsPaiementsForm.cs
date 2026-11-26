@@ -45,7 +45,7 @@ public partial class RetardsPaiementsForm : Form
             sourceData.Filter = getFiltre();
             dataGridView.DataSource = sourceData;
             var cols = dataGridView.Columns;
-            dataGridView.Sort(cols["solde"], ListSortDirection.Ascending);
+            dataGridView.Sort(cols["reference"], ListSortDirection.Ascending);
             cols["immeuble_id"].Visible = false;
             cols["lot_id"].Visible = false;
             cols["numero_lot"].Visible = false;
@@ -55,7 +55,6 @@ public partial class RetardsPaiementsForm : Form
             ControlsWindows.ToTitleCase(cols);
             cols["relance"].Width = 40;
             cols["coproprietaire"].MinimumWidth = 180;
-            //cols["immeuble"].MinimumWidth = 120;
             cols["reference"].Width = 80;
             cols["numero_lot"].Width = 40;
             cols["solde"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
