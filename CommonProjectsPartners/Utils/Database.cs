@@ -65,8 +65,13 @@ public static class Database
         return connection;
     }
 
-    public static void SerializeCSV(DataTable sourceTable, TextWriter writer, bool includeHeaders = true)
+    public static void SerializeCSV(DataTable sourceTable, TextWriter writer, bool includeHeaders, bool forExcel)
     {
+        if (forExcel)
+        {
+            writer.WriteLine("sep=;");
+        }
+
         if (includeHeaders)
         {
             var headerValues = new List<string>();

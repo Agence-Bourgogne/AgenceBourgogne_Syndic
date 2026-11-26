@@ -457,14 +457,14 @@ public static class BaseApplication
         }
     }
 
-    public static void GenerateDataSource(DataTable source, string fileName, Encoding encoding = null)
+    public static void GenerateDataSource(DataTable source, string fileName, Encoding encoding = null, bool forExcel = false, bool includeHeaders = false)
     {
         try
         {
             if (source != null)
             {
                 TextWriter file = encoding != null ? new StreamWriter(fileName, false, encoding) : new StreamWriter(fileName);
-                Database.SerializeCSV(source, file);
+                Database.SerializeCSV(source, file, includeHeaders, forExcel);
                 file.Close();
             }
         }

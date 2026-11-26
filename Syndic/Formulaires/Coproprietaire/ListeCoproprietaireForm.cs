@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
+using System.IO;
 using System.Text;
 using System.Windows.Forms;
 using CommonProjectsPartners.Common;
@@ -201,15 +203,17 @@ public partial class ListeCoproprietaireForm : Form
         }
         else
         {
-            var fileName = (string)CommonRegistry.getRegistryValue("export_copro", "fichier",
-                (object)"c:\\syndic_modeles\\csv\\copro_export.csv");
+            var fileName = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName() + ".csv");
+
             try
             {
-                BaseApplication.GenerateDataSource(table, fileName, Encoding.UTF8);
-                MessageBox.Show($"""
-                                 Export Terminé
-                                 Le Fichier {fileName} à été créé 
-                                 """);
+                BaseApplication.GenerateDataSource(table, fileName, Encoding.UTF8, true, true);
+
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = fileName,
+                    UseShellExecute = true
+                });
             }
             catch (Exception ex)
             {
