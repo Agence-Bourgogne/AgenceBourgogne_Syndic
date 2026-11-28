@@ -226,7 +226,7 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Gestion de Coproprietes"
-        "ProductCode" = "8:{A81C5493-CC44-078E-66AF-2148BEE73692}"
+        "ProductCode" = "8:{FB615689-FA4A-2A99-391C-33B5534D0F9F}"
         "PackageCode" = "8:{18F1ADAB-10CC-400F-A8B1-1EB3BE01BD14}"
         "UpgradeCode" = "8:{1BD31BC1-36CE-468B-A0F1-4C0BB16AFC83}"
         "AspNetVersion" = "8:4.0.30319.0"
@@ -234,7 +234,7 @@
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:3.0.0002"
+        "ProductVersion" = "8:3.0.0003"
         "Manufacturer" = "8:Atelier Logiciel Sandre"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -777,6 +777,7 @@
         }
     }
 }
+
 
 
 
