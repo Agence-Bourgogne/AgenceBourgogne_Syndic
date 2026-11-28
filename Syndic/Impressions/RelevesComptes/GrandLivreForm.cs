@@ -89,6 +89,61 @@ public partial class GrandLivreForm : Form
         }
     }
 
+    private bool TryPickFolderWithLegacyFallback([CanBeNull] out DirectoryInfo dossier, bool useFallbackDialog = false)
+    {
+        using var dialog = new FolderBrowserDialog();
+
+        dialog.AutoUpgradeEnabled = !useFallbackDialog;
+        dialog.Description = "Sélectionnez le dossier de destination";
+        dialog.UseDescriptionForTitle = true;
+        dialog.ShowNewFolderButton = true;
+
+        if (dialog.ShowDialog() != DialogResult.OK)
+        {
+            MessageBox.Show(
+                "Aucune destination sélectionnée.",
+                "Destination",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            );
+
+            dossier = null;
+
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(dialog.SelectedPath))
+        {
+            if (useFallbackDialog)
+            {
+                throw new Exception("Le dialogue de sélection du dossier n'est pas parvenu à transmettre le chemin. " +
+                                    "Contactez le mainteneur de l'application.");
+            }
+
+            // Contournement d'un bug documenté avec le nouveau dialog Windows.
+            return TryPickFolderWithLegacyFallback(out dossier, true);
+        }
+
+
+        dossier = new DirectoryInfo(dialog.SelectedPath);
+
+        if (!dossier.Exists)
+        {
+            MessageBox.Show(
+                "Destination inexistante sélectionnée.",
+                "Destination",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            );
+
+            dossier = null;
+
+            return false;
+        }
+
+        return true;
+    }
+
     private async void editerBtn_Click(object sender, EventArgs e)
     {
         editerBtn.Enabled = false;
@@ -99,47 +154,8 @@ public partial class GrandLivreForm : Form
 
         try
         {
-            using var dialog = new FolderBrowserDialog();
-            dialog.Description = "Sélectionnez le dossier de destination";
-            dialog.UseDescriptionForTitle = true;
-            dialog.ShowNewFolderButton = true;
-
-            if (dialog.ShowDialog() != DialogResult.OK)
+            if (!TryPickFolderWithLegacyFallback(out var dossierDestination))
             {
-                MessageBox.Show(
-                    "Aucune destination sélectionnée.",
-                    "Destination",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
-
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(dialog.SelectedPath))
-            {
-                MessageBox.Show(
-                    "La destination choisie est vide. Assurez-vous d'avoir sélectionné un dossier existant.",
-                    "Destination",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
-
-                return;
-            }
-
-
-            var dossierDestination = new DirectoryInfo(dialog.SelectedPath);
-
-            if (!dossierDestination.Exists)
-            {
-                MessageBox.Show(
-                    "Destination inexistante sélectionnée.",
-                    "Destination",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
-
                 return;
             }
 
@@ -173,7 +189,7 @@ public partial class GrandLivreForm : Form
             var progress = new Progress<int>(i => progressExport.Value = i);
 
             await GenerateurGrandLivre.GenerateurPdfGrandLivre.GénérerDansAsync(
-                dossierDestination,
+                dossierDestination!,
                 exercicesSelectionnes,
                 progress);
 
