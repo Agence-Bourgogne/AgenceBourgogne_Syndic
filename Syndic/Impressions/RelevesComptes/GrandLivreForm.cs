@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using EspaceSyndic.Utils;
 using JetBrains.Annotations;
 using SyndicData.Controller;
 using SyndicData.Entites.ExerciceComptable;
@@ -115,6 +116,19 @@ public partial class GrandLivreForm : Form
                 return;
             }
 
+            if (string.IsNullOrWhiteSpace(dialog.SelectedPath))
+            {
+                MessageBox.Show(
+                    "La destination choisie est vide. Assurez-vous d'avoir sélectionné un dossier existant.",
+                    "Destination",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+
             var dossierDestination = new DirectoryInfo(dialog.SelectedPath);
 
             if (!dossierDestination.Exists)
@@ -160,7 +174,7 @@ public partial class GrandLivreForm : Form
 
             await GenerateurGrandLivre.GenerateurPdfGrandLivre.GénérerDansAsync(
                 dossierDestination,
-                exercicesSelectionnes, 
+                exercicesSelectionnes,
                 progress);
 
             MessageBox.Show(
@@ -169,6 +183,10 @@ public partial class GrandLivreForm : Form
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Asterisk
             );
+        }
+        catch(Exception exception)
+        {
+            exception.DumpWarnUserAndResume();
         }
         finally
         {
