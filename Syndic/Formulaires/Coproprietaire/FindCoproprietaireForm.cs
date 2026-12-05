@@ -44,7 +44,7 @@ public class FindCoproprietaireForm : FindStdForm
         if (tbGerant.Text != "")
             filter += $" and LOWER(nomcomp) like LOWER('{tbGerant.Text}%') ";
 
-        source = controller.SelectThoseWithStatusByFilterExcludingDesactivatedImmeuble(filter);
+        source = controller.SelectThoseWithStatusByFilter(filter, true);
 
         base.FillListFromFilter(filter);
         var cols = dataGridView.Columns;

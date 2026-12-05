@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Windows.Forms;
 using CommonProjectsPartners.Controller;
 using CommonProjectsPartners.Entites;
@@ -35,18 +36,35 @@ public class CoproprietaireController : AbstractBaseController<CoproprietaireEnt
         return getResultSQL(cmd);
     }
 
-    public DataTable SelectThoseWithStatusByFilterExcludingDesactivatedImmeuble(string filter)
+    public DataTable SelectThoseWithStatusByFilter(string filter, bool actifsSeulement)
     {
         var order = DefaultOrder;
 
         var cmd =
             $"Select c.id, c.reference, concat(c.nom, ' ', c.prenom) as nom , concat(c.nomcomp) as Gerant, c.statut " +
-            $"from {getSchemaTable()} c " +
-            $"LEFT JOIN {getSchema()}.lot_description ld ON ld.coproprietaire_id = c.id " +
-            $"LEFT JOIN {getSchema()}.immeuble i ON i.id = ld.immeuble_id ";
+            $"from {getSchemaTable()} c ";
+
+        var whereClauses = new List<string>();
 
         if (filter != "")
-            cmd += " where " + filter;
+            whereClauses.Add(filter);
+
+        if(actifsSeulement)
+            whereClauses.Add($"c.statut = {(int)AbstractBaseEntite.StatutEntite.Actif}");
+
+        if (whereClauses.Any())
+        {
+            var whereClausesEnumerator = whereClauses.GetEnumerator();
+
+            whereClausesEnumerator.MoveNext();
+
+            cmd += " where " + whereClausesEnumerator.Current;
+
+            while (whereClausesEnumerator.MoveNext())
+            {
+                cmd += " and " + whereClausesEnumerator.Current;
+            }
+        }
 
         cmd += $" order by {order}";
         return getResultSQL(cmd);
@@ -63,14 +81,14 @@ public class CoproprietaireController : AbstractBaseController<CoproprietaireEnt
         adapter.SelectCommand = new NpgsqlCommand(cmd, Database.GetInstance());
     }
 
-    public DataTable GetListCopro(bool bFiltre = true)
+    public DataTable GetListCopro(bool actifsSeulement = true)
     {
         var order = DefaultOrder;
         
         var cmd = $"select i.reference as ref_immeuble, c.*, '' as titre, '' as poste from {getSchemaTable()} c";
         cmd += $" join {getSchema()}.lot_description ld on c.id = ld.coproprietaire_id ";
         cmd += $" join {getSchema()}.immeuble i on i.id = ld.immeuble_id ";
-        if (bFiltre)
+        if (actifsSeulement)
             cmd += $"  where c.statut = {(int)AbstractBaseEntite.StatutEntite.Actif}";
 
         cmd += $" order by {order} ";
