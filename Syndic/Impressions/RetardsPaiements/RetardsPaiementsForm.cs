@@ -37,7 +37,7 @@ public partial class RetardsPaiementsForm : Form
 
     private void FilldataGrid()
     {
-        CoproprietaireController.getController().resetDatesRelance();
+        CoproprietaireController.GetController().ResetDatesRelance();
 
         sourceData.DataSource = OperationController.getController().getListSoldeCoproprietaires(ckActif.Checked);
         if (sourceData != null)
@@ -385,7 +385,7 @@ public partial class RetardsPaiementsForm : Form
         foreach (DataGridViewRow rowGrid in dataGridView.SelectedRows)
         {
             Console.WriteLine(rowGrid.Cells["reference"].Value);
-            CoproprietaireController.getController().resetDatesRelance(rowGrid.Cells["reference"].Value.ToString());
+            CoproprietaireController.GetController().ResetDatesRelance(rowGrid.Cells["reference"].Value.ToString());
         }
 
         btnGrid_Click(null, null);

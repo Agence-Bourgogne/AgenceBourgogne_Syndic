@@ -194,7 +194,7 @@ public partial class ListeCoproprietaireForm : Form
     {
         var type = (int)CommonRegistry.getRegistryValue("export_copro", "type", 0);
 
-        var table = CoproprietaireController.getController().getListeCoproForExport(type == 1);
+        var table = CoproprietaireController.GetController().GetListeCoproForExport(type == 1);
 
         if (type == 1)
         {

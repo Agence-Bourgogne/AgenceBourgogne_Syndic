@@ -34,7 +34,7 @@ public class LotDescriptionEntite : AbstractBaseEntite
         get
         {
             if (_coproprietaire == null)
-                _coproprietaire = CoproprietaireController.getController().getEntiteById(coproprietaire_id);
+                _coproprietaire = CoproprietaireController.GetController().getEntiteById(coproprietaire_id);
             return _coproprietaire;
         }
     }

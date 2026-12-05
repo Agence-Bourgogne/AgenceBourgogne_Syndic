@@ -72,7 +72,7 @@ public class OperationEntite : AbstractBaseEntite
         get
         {
             if (_copro == null)
-                _copro = CoproprietaireController.getController().getEntiteById(coproprietaire_id);
+                _copro = CoproprietaireController.GetController().getEntiteById(coproprietaire_id);
             return _copro;
         }
     }

@@ -226,10 +226,10 @@ public partial class ImprimerConvocationForm : Form
         {
             var src = new BindingSource();
             if (ForExport)
-                src.DataSource = CoproprietaireController.getController()
+                src.DataSource = CoproprietaireController.GetController()
                     .CoproprietaireImmeubleDescriptionByLot(immeuble.id, currentLot);
             else
-                src.DataSource = CoproprietaireController.getController()
+                src.DataSource = CoproprietaireController.GetController()
                     .CoproprietaireImmeubleDescription(immeuble.id);
             src.Filter = "valeur <> 0";
             e.DataSources.Add(new ReportDataSource("convocation", src));
@@ -239,11 +239,11 @@ public partial class ImprimerConvocationForm : Form
         {
             if (ForExport)
                 e.DataSources.Add(new ReportDataSource("convocation",
-                    CoproprietaireController.getController()
+                    CoproprietaireController.GetController()
                         .CoproprietaireImmeubleDescriptionByLot(immeuble.id, currentLot, false, " Limit 1")));
             else
                 e.DataSources.Add(new ReportDataSource("convocation",
-                    CoproprietaireController.getController()
+                    CoproprietaireController.GetController()
                         .CoproprietaireImmeubleDescription(immeuble.id, false, " Limit 1")));
         }
 
@@ -251,10 +251,10 @@ public partial class ImprimerConvocationForm : Form
         {
             var src = new BindingSource();
             if (ForExport)
-                src.DataSource = CoproprietaireController.getController()
+                src.DataSource = CoproprietaireController.GetController()
                     .CoproprietaireImmeubleDescriptionByLot(immeuble.id, currentLot, true);
             else
-                src.DataSource = CoproprietaireController.getController()
+                src.DataSource = CoproprietaireController.GetController()
                     .CoproprietaireImmeubleDescription(immeuble.id, true);
             src.Filter = "valeur <> 0";
             e.DataSources.Add(new ReportDataSource("CoproImmeubleDSet", src));
@@ -321,10 +321,10 @@ public partial class ImprimerConvocationForm : Form
         {
             if (string.IsNullOrEmpty(num_lot))
                 reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("convocation",
-                    CoproprietaireController.getController().CoproprietaireImmeubleDescription(immeuble.id)));
+                    CoproprietaireController.GetController().CoproprietaireImmeubleDescription(immeuble.id)));
             else
                 reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("convocation",
-                    CoproprietaireController.getController()
+                    CoproprietaireController.GetController()
                         .CoproprietaireImmeubleDescriptionByLot(immeuble.id, num_lot)));
 
             reportViewer1.LocalReport.ReportEmbeddedResource =
@@ -424,9 +424,9 @@ public partial class ImprimerConvocationForm : Form
 
         MajdateAssemblee();
 
-        var tableCopro = CoproprietaireController.getController()
+        var tableCopro = CoproprietaireController.GetController()
             .CoproprietaireImmeubleDescriptionWord(immeuble.id, [.. parameters]);
-        var tableHdr = CoproprietaireController.getController()
+        var tableHdr = CoproprietaireController.GetController()
             .HeaderConvocationWord(immeuble.id, [.. parameters]);
 
         BaseApplication.GenerateDataSource(tableHdr, @"c:\syndic_modeles\csv\convoc_hdr.csv", Encoding.UTF8);
@@ -496,7 +496,7 @@ public partial class ImprimerConvocationForm : Form
 
         Cursor.Current = Cursors.WaitCursor;
 
-        var table = CoproprietaireController.getController().CoproprietaireImmeubleDescription(immeuble.id);
+        var table = CoproprietaireController.GetController().CoproprietaireImmeubleDescription(immeuble.id);
         var copros = new BindingSource();
         copros.DataSource = table;
 

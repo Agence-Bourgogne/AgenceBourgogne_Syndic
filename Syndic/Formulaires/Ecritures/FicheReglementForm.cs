@@ -130,7 +130,7 @@ public partial class FicheReglementForm : Form
 
     private void setAutoCompleteCoproprietaire()
     {
-        var autoComplete = CoproprietaireController.getController().getAutoComplete("reference");
+        var autoComplete = CoproprietaireController.GetController().getAutoComplete("reference");
         ControlsWindows.setAutoControle(tbCopro, autoComplete);
     }
 
@@ -157,7 +157,7 @@ public partial class FicheReglementForm : Form
 
         if (tbCopro.Text != "")
         {
-            coproprietaire = CoproprietaireController.getController().getEntiteFromField("reference", tbCopro.Text);
+            coproprietaire = CoproprietaireController.GetController().getEntiteFromField("reference", tbCopro.Text);
             if (coproprietaire != null)
             {
                 tbCopro.BackColor = /*tbLibCopro.BackColor = */Color.White;

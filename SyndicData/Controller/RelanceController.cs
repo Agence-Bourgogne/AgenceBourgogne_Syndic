@@ -77,7 +77,7 @@ public static class RelanceController
                 if (relanceList.Count > 0)
                 {
                     var copro_ids = getQuotedCoproprietaireId(relanceList);
-                    if (!CoproprietaireController.getController().MiseAjourDateRelances(copro_ids, dt, type))
+                    if (!CoproprietaireController.GetController().MiseAjourDateRelances(copro_ids, dt, type))
                         throw new Exception("Mise A Jour date Relances");
                     if (type > 0)
                         // TODO Attention le type 3 ne doit pas générer d'écriture ( Déja Générée )

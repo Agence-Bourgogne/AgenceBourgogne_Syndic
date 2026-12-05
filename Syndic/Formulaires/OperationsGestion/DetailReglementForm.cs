@@ -142,7 +142,7 @@ public partial class DetailReglementForm : DetailOperationForm
             return;
         }
 
-        var coproprietaire = CoproprietaireController.getController().getEntiteById(lot.coproprietaire_id);
+        var coproprietaire = CoproprietaireController.GetController().getEntiteById(lot.coproprietaire_id);
         if (coproprietaire == null)
         {
             MessageBox.Show(@"Coproprietaire Invalide");
@@ -231,7 +231,7 @@ public partial class DetailReglementForm : DetailOperationForm
                 var row = (DataRowView)dataGridView.SelectedRows[0].DataBoundItem;
                 var operation = OperationController.getController().getEntiteById(row["id"].ToString());
                 var lot = LotDescriptionController.getController().getEntiteById(operation.lot_id);
-                var copro = CoproprietaireController.getController().getEntiteById(lot.coproprietaire_id);
+                var copro = CoproprietaireController.GetController().getEntiteById(lot.coproprietaire_id);
                 tbLot.Text = lot.numero_lot.ToString();
                 tbCopro.Text = copro.reference;
                 tbLibCopro.Text = $"{copro.nom.Trim()} {copro.prenom}";
@@ -246,7 +246,7 @@ public partial class DetailReglementForm : DetailOperationForm
             .getEntite(" where immeuble_id = @immeuble_id and numero_lot = @numero_lot", parameters);
         if (lot != null)
         {
-            var copro = CoproprietaireController.getController().getEntiteById(lot.coproprietaire_id);
+            var copro = CoproprietaireController.GetController().getEntiteById(lot.coproprietaire_id);
             tbCopro.Text = copro.reference;
             tbLibCopro.Text = $"{copro.nom.Trim()} {copro.prenom}";
         }

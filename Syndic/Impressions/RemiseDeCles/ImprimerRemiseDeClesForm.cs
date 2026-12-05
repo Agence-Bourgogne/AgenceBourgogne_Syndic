@@ -67,7 +67,7 @@ public partial class ImprimerRemiseDeClesForm : Form
 //            this.tableCoproImmeubleBindingSource.Filter = String.Format("immeuble_id = '{0}'", immeuble.id);
         reportViewer1.LocalReport.SetParameters(parameters);
         tableCoproImmeubleBindingSource.DataSource =
-            CoproprietaireController.getController().CoproprietaireImmeubleDescription(immeuble.id);
+            CoproprietaireController.GetController().CoproprietaireImmeubleDescription(immeuble.id);
 //            this.coproImmeubleTableAdapter.Fill(this.coproprietaireImmeuble.TableCoproImmeuble);
         reportViewer1.RefreshReport();
     }

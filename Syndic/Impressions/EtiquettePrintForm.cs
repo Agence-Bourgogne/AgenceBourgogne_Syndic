@@ -66,7 +66,7 @@ public partial class EtiquettePrintForm : Form
         var modele = ParametresDB.getModeleOrCopyDefaultOne(nomModele, Resources.etiquettes);
 
         BaseApplication.PublipostageEtiquetteWord(
-            CoproprietaireController.getController().CoproprietaireImmeubleDescriptionEtiquettes(_immeuble.id), modele);
+            CoproprietaireController.GetController().CoproprietaireImmeubleDescriptionEtiquettes(_immeuble.id), modele);
     }
 
 

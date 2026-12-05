@@ -105,7 +105,7 @@ public partial class ReleveCompteCoproPrintForm : Form, ICommonChangedListener
         {
             sourceData.DataSource = table;
             var row = table.Rows[0];
-            var copro = CoproprietaireController.getController()
+            var copro = CoproprietaireController.GetController()
                 .getEntiteFromField("reference", row["ref_copro"].ToString());
             if (copro != null)
             {

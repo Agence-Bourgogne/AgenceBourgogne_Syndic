@@ -80,7 +80,7 @@ public class OperationController : AbstractBaseController<OperationEntite>
                 liasse.statut = (int)GlobalConstantes.StatutOperation.Valide;
                 controllerLiasse.InsertOrUpdate(liasse);
 
-                CoproprietaireController.getController().resetDatesRelance();
+                CoproprietaireController.GetController().ResetDatesRelance();
                 trx.Commit();
             }
             else

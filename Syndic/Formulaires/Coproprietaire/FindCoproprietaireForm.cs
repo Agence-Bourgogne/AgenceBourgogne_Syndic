@@ -10,7 +10,7 @@ namespace EspaceSyndic.Formulaires.Coproprietaire;
 
 public class FindCoproprietaireForm : FindStdForm
 {
-    public readonly CoproprietaireController controller = new();
+    private readonly CoproprietaireController controller = new();
     private Label label3;
     private TextBox tbGerant;
 
@@ -43,7 +43,9 @@ public class FindCoproprietaireForm : FindStdForm
     {
         if (tbGerant.Text != "")
             filter += $" and LOWER(nomcomp) like LOWER('{tbGerant.Text}%') ";
-        source = controller.GetFindListStatut(filter);
+
+        source = controller.SelectThoseWithStatusByFilterExcludingDesactivatedImmeuble(filter);
+
         base.FillListFromFilter(filter);
         var cols = dataGridView.Columns;
         cols["statut"].Visible = false;
