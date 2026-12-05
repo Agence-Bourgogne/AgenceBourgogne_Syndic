@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Windows.Forms;
 using CommonProjectsPartners.Controller;
 using CommonProjectsPartners.Utils;
 using Npgsql;
@@ -179,7 +178,6 @@ public class BudgetController : AbstractBaseController<BudgetEntite>
         var cnx = Database.GetInstance();
         var trx = cnx.BeginTransaction();
 
-
         try
         {
             var ctlLines = BudgetLigneController.getController();
@@ -216,7 +214,7 @@ public class BudgetController : AbstractBaseController<BudgetEntite>
         catch (Exception ex)
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 }

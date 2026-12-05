@@ -91,7 +91,7 @@ public class SaisieFactureController : AbstractBaseController<SaisieFactureEntit
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -164,7 +164,7 @@ public class SaisieFactureController : AbstractBaseController<SaisieFactureEntit
         }
         catch (Exception e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -437,10 +437,10 @@ public class SaisieFactureController : AbstractBaseController<SaisieFactureEntit
             trx.Commit();
             rc = true;
         }
-        catch (Exception ex)
+        catch
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
 
         return rc;
@@ -493,10 +493,10 @@ public class SaisieFactureController : AbstractBaseController<SaisieFactureEntit
 
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
     }
@@ -521,7 +521,7 @@ public class SaisieFactureController : AbstractBaseController<SaisieFactureEntit
                 Console.WriteLine(repimm.numero_lot);
 
                 if (repimm.statut == (int)GlobalConstantes.StatutData.Supprime || repimm.coproprietaire_id == "")
-                    //if (repimm.statut != (int)GlobalConstantes.StatutData.Actif || repimm.coproprietaire_id == "")
+
                 {
                     Console.WriteLine("{0}", repimm.numero_lot);
                     continue;
@@ -559,10 +559,10 @@ public class SaisieFactureController : AbstractBaseController<SaisieFactureEntit
 
             trx?.Commit();
         }
-        catch (Exception ex)
+        catch
         {
             trx?.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
     }
 
@@ -651,10 +651,10 @@ public class SaisieFactureController : AbstractBaseController<SaisieFactureEntit
 
             trx?.Commit();
         }
-        catch (Exception ex)
+        catch
         {
             trx?.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
     }
 }

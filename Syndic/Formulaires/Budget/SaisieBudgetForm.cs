@@ -237,28 +237,10 @@ public partial class SaisieBudgetForm : Form
         budgetLine.base_repart = tbBase.Text;
         budgetLine.nature_id = nature.id;
         budgetLine.montant = Convertir.ToDecimal(tbMontant.Text);
-        try
-        {
-            BudgetLigneController.getController().InsertOrUpdate(budgetLine);
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
+
+        BudgetLigneController.getController().InsertOrUpdate(budgetLine);
 
         FillDataGridViewBudget();
-    }
-
-    private void tbBase_Validating(object sender, CancelEventArgs e)
-    {
-        //if (baseAuto.Contains(tbBase.Text))
-        //{
-        //    tbBase.BackColor = Color.White;
-        //}
-        //else
-        //{
-        //    tbBase.BackColor = tbBase.Text != "" ? Color.Red : Color.White;
-        //}
     }
 
     private void tbNature_Validating(object sender, CancelEventArgs e)
@@ -403,7 +385,6 @@ public partial class SaisieBudgetForm : Form
             var fournisseur = getFournisseurCloture();
             var libelle = ParametresDB.getParam1("CLOTURE", "LIBELLE OPERATION");
 
-//                LiasseEntite liasse = 
             var currExercice = ExerciceComptableController.GetController().getEntiteById(exercice_id);
             var exercice_suivant = ExerciceComptableController.GetController().GetExerciceSuivant(exercice_id);
             if (exercice_suivant.Rows.Count <= 0)
@@ -485,10 +466,10 @@ public partial class SaisieBudgetForm : Form
                 trx.Commit();
                 tbRefImmeuble_Validating(null, null);
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
     }

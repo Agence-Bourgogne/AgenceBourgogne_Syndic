@@ -585,6 +585,7 @@ public partial class ControlDataForm : Form
     private void AnnuleOperations()
     {
         var trx = Database.BeginTransaction();
+
         try
         {
             foreach (DataGridViewRow row in dataGridView.SelectedRows)
@@ -592,10 +593,10 @@ public partial class ControlDataForm : Form
             trx.Commit();
             FillDataGrid();
         }
-        catch (Exception ex)
+        catch
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
     }
 
@@ -617,22 +618,15 @@ public partial class ControlDataForm : Form
     {
         Cursor.Current = Cursors.WaitCursor;
 
-        try
-        {
-            var filename = Path.ChangeExtension(Path.GetTempFileName(), ".csv");
+        var filename = Path.ChangeExtension(Path.GetTempFileName(), ".csv");
 
-            AllImmeuble(filename);
+        AllImmeuble(filename);
 
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = filename,
-                UseShellExecute = true
-            });
-        }
-        catch (Exception ex)
+        Process.Start(new ProcessStartInfo
         {
-            MessageBox.Show(ex.Message);
-        }
+            FileName = filename,
+            UseShellExecute = true
+        });
 
         Cursor.Current = Cursors.Default;
     }

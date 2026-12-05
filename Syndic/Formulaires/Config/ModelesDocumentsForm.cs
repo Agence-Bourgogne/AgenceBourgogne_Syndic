@@ -74,37 +74,30 @@ public partial class ModelesDocumentsForm : Form
             if (!serveur_modeles.EndsWith("\\"))
                 serveur_modeles += "\\";
 
-            try
+            foreach (DataGridViewRow rowGrid in dataGridView.SelectedRows)
             {
-                foreach (DataGridViewRow rowGrid in dataGridView.SelectedRows)
+                var row = (DataRowView)rowGrid.DataBoundItem;
+                if (row != null)
                 {
-                    var row = (DataRowView)rowGrid.DataBoundItem;
-                    if (row != null)
+                    var fileSrc = row["param_1"].ToString();
+                    var fInfoSrc = new FileInfo(fileSrc);
+                    var fInfoDst = new FileInfo(serveur_modeles + fInfoSrc.Name);
+                    var bWriteFile = true;
+                    if (fInfoDst.LastWriteTime > fInfoSrc.LastWriteTime)
+                        if (DialogResult.Yes !=
+                            MessageBox.Show(
+                                "Le fichier sur le serveur est plus récent que le fichier local\r\nVoulez-vous Continuer",
+                                "Attention", MessageBoxButtons.YesNo))
+                            bWriteFile = false;
+                    if (bWriteFile)
                     {
-                        var fileSrc = row["param_1"].ToString();
-                        var fInfoSrc = new FileInfo(fileSrc);
-                        var fInfoDst = new FileInfo(serveur_modeles + fInfoSrc.Name);
-                        var bWriteFile = true;
-                        if (fInfoDst.LastWriteTime > fInfoSrc.LastWriteTime)
-                            if (DialogResult.Yes !=
-                                MessageBox.Show(
-                                    "Le fichier sur le serveur est plus récent que le fichier local\r\nVoulez-vous Continuer",
-                                    "Attention", MessageBoxButtons.YesNo))
-                                bWriteFile = false;
-                        if (bWriteFile)
-                        {
-                            Console.WriteLine(fInfoSrc.Name);
-                            var g = Guid.NewGuid();
+                        Console.WriteLine(fInfoSrc.Name);
+                        var g = Guid.NewGuid();
 
-                            File.Move(fInfoDst.FullName, fInfoDst.FullName + "." + g);
-                            File.Copy(fInfoSrc.FullName, fInfoDst.FullName);
-                        }
+                        File.Move(fInfoDst.FullName, fInfoDst.FullName + "." + g);
+                        File.Copy(fInfoSrc.FullName, fInfoDst.FullName);
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
             }
         }
     }
@@ -117,37 +110,30 @@ public partial class ModelesDocumentsForm : Form
             if (!serveur_modeles.EndsWith("\\"))
                 serveur_modeles += "\\";
 
-            try
+            foreach (DataGridViewRow rowGrid in dataGridView.SelectedRows)
             {
-                foreach (DataGridViewRow rowGrid in dataGridView.SelectedRows)
+                var row = (DataRowView)rowGrid.DataBoundItem;
+                if (row != null)
                 {
-                    var row = (DataRowView)rowGrid.DataBoundItem;
-                    if (row != null)
+                    var fileDst = row["param_1"].ToString();
+                    var fInfoDst = new FileInfo(fileDst);
+                    var fInfoSrc = new FileInfo(serveur_modeles + fInfoDst.Name);
+                    var bWriteFile = true;
+                    if (fInfoDst.LastWriteTime > fInfoSrc.LastWriteTime)
+                        if (DialogResult.Yes !=
+                            MessageBox.Show(
+                                "Le fichier local est plus récent que le fichier sur le serveur\r\nVoulez-vous Continuer",
+                                "Attention", MessageBoxButtons.YesNo))
+                            bWriteFile = false;
+                    if (bWriteFile)
                     {
-                        var fileDst = row["param_1"].ToString();
-                        var fInfoDst = new FileInfo(fileDst);
-                        var fInfoSrc = new FileInfo(serveur_modeles + fInfoDst.Name);
-                        var bWriteFile = true;
-                        if (fInfoDst.LastWriteTime > fInfoSrc.LastWriteTime)
-                            if (DialogResult.Yes !=
-                                MessageBox.Show(
-                                    "Le fichier local est plus récent que le fichier sur le serveur\r\nVoulez-vous Continuer",
-                                    "Attention", MessageBoxButtons.YesNo))
-                                bWriteFile = false;
-                        if (bWriteFile)
-                        {
-                            Console.WriteLine(fInfoSrc.Name);
-                            var g = Guid.NewGuid();
+                        Console.WriteLine(fInfoSrc.Name);
+                        var g = Guid.NewGuid();
 
-                            File.Move(fInfoDst.FullName, fInfoDst.FullName + "." + g);
-                            File.Copy(fInfoSrc.FullName, fInfoDst.FullName);
-                        }
+                        File.Move(fInfoDst.FullName, fInfoDst.FullName + "." + g);
+                        File.Copy(fInfoSrc.FullName, fInfoDst.FullName);
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
             }
         }
     }

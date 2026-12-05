@@ -223,7 +223,7 @@ public static class BaseApplication
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 
@@ -291,7 +291,7 @@ public static class BaseApplication
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 
@@ -329,7 +329,7 @@ public static class BaseApplication
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 
@@ -388,7 +388,7 @@ public static class BaseApplication
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 
@@ -415,7 +415,7 @@ public static class BaseApplication
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 
@@ -453,7 +453,7 @@ public static class BaseApplication
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 
@@ -468,9 +468,9 @@ public static class BaseApplication
                 file.Close();
             }
         }
-        catch (Exception e)
+        catch (Exception ex)
         {
-            MessageBox.Show(e.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 

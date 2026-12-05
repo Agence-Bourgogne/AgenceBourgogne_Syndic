@@ -167,22 +167,15 @@ public partial class FicheImmeubleForm : Form
         Close();
     }
 
-    protected void getNewEntite(string where, string message)
+    private void getNewEntite(string where, string message)
     {
         if (modified || modifiedDataGrid)
             if (!saveForm(true, false))
                 return;
 
-        try
-        {
-            var entite = controller.getEntite(where);
-            if (entite != null)
-                setFicheValues(entite);
-        }
-        catch (Exception)
-        {
-            MessageBox.Show(message);
-        }
+        var entite = controller.getEntite(where);
+        if (entite != null)
+            setFicheValues(entite);
     }
 
     private void btnFirst_Click(object sender, EventArgs e)

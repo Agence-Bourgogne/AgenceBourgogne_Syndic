@@ -15,7 +15,6 @@ public partial class FicheCoproprietaireForm : Form
 
     private bool modified;
 
-    //------
     public FicheCoproprietaireForm()
     {
         InitializeComponent();
@@ -23,14 +22,12 @@ public partial class FicheCoproprietaireForm : Form
         ParametresDB.FillComboFromParams(cbCodeEnvoiCompte, "CODEENVOICOMPTE");
     }
 
-    //------
     private void FicheCoproprietaireForm_Load(object sender, EventArgs e)
     {
         setFicheValues(null);
         btnEnter.Width = 0;
     }
 
-    //------
     private void setFicheValues(CoproprietaireEntite newEntite)
     {
         if (newEntite != null)
@@ -50,9 +47,7 @@ public partial class FicheCoproprietaireForm : Form
 
         ckVente.Checked = entite.huissier;
         ckDeclaration.Checked = entite.declaration;
-//            ckDrapeau.Checked = (entite.drapeau == "*");
         ckCommerce.Checked = entite.commerce;
-// Todo xxxcompte deviendrais xxxgerant
         tbNomCompte.Text = entite.nomcomp;
         tbAdresseCompte.Text = entite.adressecomp;
         tbVilleCompte.Text = entite.villecomp;
@@ -63,13 +58,11 @@ public partial class FicheCoproprietaireForm : Form
         modified = false;
     }
 
-    //------
     private void btnSave_Click(object sender, EventArgs e)
     {
         saveForm();
     }
 
-    //------
     private bool saveForm(bool bShowMessage = false, bool bShowResult = true)
     {
         if (bShowMessage)
@@ -120,74 +113,58 @@ public partial class FicheCoproprietaireForm : Form
         return false;
     }
 
-    //------
     private void btnQuit_Click(object sender, EventArgs e)
     {
         Close();
     }
 
-    //------
     private void getNewEntite(string where, string message)
     {
         if (modified)
             if (!saveForm(true, false))
                 return;
-        try
-        {
-            var entite = controller.getEntite(where);
-            if (entite != null)
-                setFicheValues(entite);
-        }
-        catch (Exception)
-        {
-            MessageBox.Show(message);
-        }
+        
+        var entite = controller.getEntite(where);
+        if (entite != null)
+            setFicheValues(entite);
     }
 
-    //------
     protected void btnFirst_Click(object sender, EventArgs e)
     {
         getNewEntite("order by reference", "Début de liste atteint");
     }
 
-    //------
     protected void btnPrev_Click(object sender, EventArgs e)
     {
         getNewEntite($"where reference < '{entite.reference}' order by reference desc", "Début de liste atteint");
     }
 
-    //------
     protected void btnNext_Click(object sender, EventArgs e)
     {
         getNewEntite($"where reference > '{entite.reference}' order by reference ", "Fin de liste atteinte");
     }
 
-    //------
     protected void btnLast_Click(object sender, EventArgs e)
     {
         getNewEntite("order by reference desc", "Fin de liste atteinte");
     }
 
-    //------
     private void FicheCoproprietaireForm_FormClosing(object sender, FormClosingEventArgs e)
     {
         if (modified)
             saveForm(true);
     }
 
-    //------
     private void tbTextChanged(object sender, EventArgs e)
     {
         modified = true;
     }
 
-    //------
     private void btnEnter_Click(object sender, EventArgs e)
     {
         ControlsWindows.FocusNextTabbedControl(this);
     }
 
-    //------
     private void lblRef_Click(object sender, EventArgs e)
     {
         var form = new FindCoproprietaireForm(tbRef);
@@ -197,11 +174,4 @@ public partial class FicheCoproprietaireForm : Form
             setFicheValues(entite);
         }
     }
-
-    //private void btnUserWeb_Click(object sender, EventArgs e)
-    //{
-    //    WebUserCoproprietaire webUserForm = new WebUserCoproprietaire(entite);
-    //    webUserForm.ShowDialog();
-
-    //}
 }

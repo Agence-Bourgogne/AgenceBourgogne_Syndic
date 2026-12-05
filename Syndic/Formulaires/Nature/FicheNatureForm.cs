@@ -97,16 +97,9 @@ public partial class FicheNatureForm : Form
             if (!saveForm(true, false))
                 return;
 
-        try
-        {
-            var newEntite = controller.getEntite(where);
-            if (newEntite != null)
-                setFicheValues(newEntite);
-        }
-        catch (Exception)
-        {
-            MessageBox.Show(message);
-        }
+        var newEntite = controller.getEntite(where);
+        if (newEntite != null)
+            setFicheValues(newEntite);
     }
 
     protected void btnFirst_Click(object sender, EventArgs e)

@@ -198,10 +198,10 @@ public partial class DetailAppelDeFondForm : DetailOperationForm
 
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
 
@@ -240,7 +240,7 @@ public partial class DetailAppelDeFondForm : DetailOperationForm
             catch (Exception ex)
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
 
             FillDataGridView();
@@ -272,10 +272,10 @@ public partial class DetailAppelDeFondForm : DetailOperationForm
                     throw new Exception("Appel de Fond");
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
 
             FillDataGridView();

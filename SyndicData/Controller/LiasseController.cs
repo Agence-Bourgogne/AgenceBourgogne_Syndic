@@ -58,7 +58,7 @@ public class LiasseController : AbstractBaseController<LiasseEntite>
         }
         catch (Exception e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
         }
 
         return null;

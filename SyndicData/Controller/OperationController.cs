@@ -88,9 +88,10 @@ public class OperationController : AbstractBaseController<OperationEntite>
                 trx.Rollback();
             }
         }
-        catch (Exception)
+        catch
         {
             trx.Rollback();
+            throw;
         }
     }
 
@@ -181,9 +182,10 @@ public class OperationController : AbstractBaseController<OperationEntite>
                 trx.Rollback();
             }
         }
-        catch (Exception)
+        catch
         {
             trx.Rollback();
+            throw;
         }
     }
 
@@ -328,9 +330,10 @@ public class OperationController : AbstractBaseController<OperationEntite>
                 trx.Rollback();
             }
         }
-        catch (Exception)
+        catch
         {
             trx.Rollback();
+            throw;
         }
 
         return bAllValide;

@@ -18,7 +18,21 @@ internal static class SyndicApplication
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
 
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+
+        Application.ThreadException += (_, e) =>
+        {
+            e.Exception.DumpWarnUserAndResume();
+        };
+
+        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+        {
+            (e.ExceptionObject as Exception)?.DumpWarnUserAndResume();
+            if(e.IsTerminating) Environment.FailFast("L'application ne peut plus continuer et va fermer.");
+        };
+
         CommonRegistry.setCurrentApp(CURRENT_APPLICATION);
+
         try
         {
             var str = Database.getConnexionString(CURRENT_APPLICATION);
@@ -43,18 +57,9 @@ internal static class SyndicApplication
                 Application.Run(new MainForm());
             }
         }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
-
-        try
+        finally
         {
             BaseApplication.CloseOfficeInstance();
-        }
-        catch
-        {
-            // failsafe
         }
     }
 }

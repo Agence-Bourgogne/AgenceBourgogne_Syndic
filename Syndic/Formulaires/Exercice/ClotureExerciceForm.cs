@@ -431,10 +431,10 @@ public partial class ClotureExerciceForm : Form
                     tbRefImmeuble_Validating(null, null);
                 }
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
     }

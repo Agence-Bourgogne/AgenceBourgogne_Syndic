@@ -207,10 +207,10 @@ public partial class DetailReglementForm : DetailOperationForm
 
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
 
@@ -294,10 +294,10 @@ public partial class DetailReglementForm : DetailOperationForm
 
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
 
             FillDataGridView();
@@ -329,10 +329,10 @@ public partial class DetailReglementForm : DetailOperationForm
                     throw new Exception("Reglement");
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
 
             FillDataGridView();

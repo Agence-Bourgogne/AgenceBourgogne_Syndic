@@ -63,7 +63,7 @@ public class LotDescriptionController : AbstractBaseController<LotDescriptionEnt
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
     }
@@ -103,10 +103,6 @@ public class LotDescriptionController : AbstractBaseController<LotDescriptionEnt
                 if (!doInsertOrUpdate(lot_entite))
                     throw new Exception("Lot Description");
 
-                // TODO A Revoir ces Repart Indiv
-                // createLotRepartition Individuelle
-
-                // TODO creer la colonne statut en DB
                 for (var b = 0; b < 8; b++)
                 {
                     var rep_entite = new LotRepartitionEntite
@@ -118,7 +114,7 @@ public class LotDescriptionController : AbstractBaseController<LotDescriptionEnt
                         lot_id = lot_entite.id,
                         type_ventilation = 1
                     };
-                    //rep_entite.statut = (int)GlobalConstantes.StatutData.Actif;
+
                     if (!ctl.doInsertOrUpdate(rep_entite))
                         throw new Exception("Lot Repartition");
                 }
@@ -126,10 +122,10 @@ public class LotDescriptionController : AbstractBaseController<LotDescriptionEnt
 
             trx.Commit();
         }
-        catch (Exception ex)
+        catch
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
 
         return getDataGridListeLotDescription(immeuble, false, false);

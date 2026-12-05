@@ -132,24 +132,17 @@ public partial class ListeImmeubleForm : Form
 
     private void edition(ImmeubleEntite entite)
     {
-        try
-        {
-            var form = new FicheImmeubleForm();
-            form.immeuble = entite;
-            if (!"".Equals(entite.id))
-                form.immeuble = controller.getEntiteById(entite.id);
+        var form = new FicheImmeubleForm();
+        form.immeuble = entite;
+        if (!"".Equals(entite.id))
+            form.immeuble = controller.getEntiteById(entite.id);
 
-            form.StartPosition = FormStartPosition.CenterScreen;
-            form.Icon = Icon;
-            form.ControlBox = true;
-            form.Show();
+        form.StartPosition = FormStartPosition.CenterScreen;
+        form.Icon = Icon;
+        form.ControlBox = true;
+        form.Show();
 
-            FillDataGrid();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
+        FillDataGrid();
     }
 
     private void dataGridView_KeyPress(object sender, KeyPressEventArgs e)

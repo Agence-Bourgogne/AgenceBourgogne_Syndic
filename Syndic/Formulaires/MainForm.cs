@@ -35,12 +35,9 @@ public partial class MainForm : Form
     private static readonly Dictionary<string, Form> dicoForms = new();
     public static readonly CommonChangedEvent syndicEvent = new();
 
-    private static MainForm instance;
-
     public MainForm()
     {
         InitializeComponent();
-        instance = this;
     }
 
     private void MainForm_Load(object sender, EventArgs e)
@@ -90,47 +87,38 @@ public partial class MainForm : Form
         var formType = typeof(TForm);
         var className = formType.FullName;
 
-        try
+        TForm form;
+        if (!dicoForms.TryGetValue(className, out var dicoForm))
         {
-            TForm form;
-            if (!dicoForms.TryGetValue(className, out var dicoForm))
-            {
-                var obj = Activator.CreateInstance(formType);
-                form = (TForm)obj;
-                dicoForms.Add(className, form);
-                form.FormClosed += GenericForm_FormClosed;
-                if (form is ICommonChangedListener listener) syndicEvent.Changed += listener.ChangedReference;
-            }
-            else
-            {
-                form = (TForm)dicoForm;
-            }
-
-            if (form.WindowState == FormWindowState.Minimized)
-                form.WindowState = FormWindowState.Normal;
-
-            form.StartPosition = FormStartPosition.CenterScreen;
-            form.ControlBox = true;
-            form.ShowInTaskbar = true;
-            form.Icon = Icon;
-            form.ShowIcon = true;
-            if (form.CancelButton != null)
-            {
-                var btn = (Button)form.CancelButton;
-                btn.Click += GenericBtnCancel_Click;
-            }
-
-            form.Show();
-            form.Activate();
-
-            return form;
+            var obj = Activator.CreateInstance(formType);
+            form = (TForm)obj;
+            dicoForms.Add(className, form);
+            form.FormClosed += GenericForm_FormClosed;
+            if (form is ICommonChangedListener listener) syndicEvent.Changed += listener.ChangedReference;
         }
-        catch (Exception ex)
+        else
         {
-            MessageBox.Show(ex.Message);
+            form = (TForm)dicoForm;
         }
 
-        return null;
+        if (form.WindowState == FormWindowState.Minimized)
+            form.WindowState = FormWindowState.Normal;
+
+        form.StartPosition = FormStartPosition.CenterScreen;
+        form.ControlBox = true;
+        form.ShowInTaskbar = true;
+        form.Icon = Icon;
+        form.ShowIcon = true;
+        if (form.CancelButton != null)
+        {
+            var btn = (Button)form.CancelButton;
+            btn.Click += GenericBtnCancel_Click;
+        }
+
+        form.Show();
+        form.Activate();
+
+        return form;
     }
 
     private void immeublesToolStripMenuItem_Click(object sender, EventArgs e)
@@ -262,49 +250,32 @@ public partial class MainForm : Form
     private void parametresToolStripMenuItem_Click(object sender, EventArgs e)
     {
         var form = new DatabaseConfigForm(SyndicApplication.CURRENT_APPLICATION);
-        try
-        {
-            form.ShowDialog();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
+        form.ShowDialog();
     }
 
     private void parametresGenerauxToolStripMenuItem_Click(object sender, EventArgs e)
     {
         var form = new ConfigParamForm();
-        try
-        {
-            form.ShowDialog();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
+        form.ShowDialog();
     }
 
     private void Connection()
     {
-        try
+        foreach (var item in dicoForms) 
+            item.Value.Hide();
+
+        Hide();
+
+        var logonForm = new LogonForm();
+        logonForm.ShowDialog();
+
+        if (BaseApplication.userConnected != null)
         {
-            foreach (var item in dicoForms) item.Value.Hide();
-            Hide();
-            var logonForm = new LogonForm();
-            logonForm.ShowDialog();
-            if (BaseApplication.userConnected != null)
-            {
-                Show();
-            }
-            else
-            {
-                Close();
-            }
+            Show();
         }
-        catch (Exception ex)
+        else
         {
-            MessageBox.Show(ex.Message);
+            Close();
         }
     }
 

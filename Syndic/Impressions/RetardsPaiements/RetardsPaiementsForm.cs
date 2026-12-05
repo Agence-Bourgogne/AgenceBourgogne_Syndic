@@ -147,28 +147,21 @@ public partial class RetardsPaiementsForm : Form
 
     private void btnGrid_Click(object sender, EventArgs e)
     {
-        try
-        {
-            var sortedCol = dataGridView.SortedColumn.Name;
-            var sortOrder = dataGridView.SortOrder.ToString();
-            var cols = dataGridView.Columns;
-            sourceData.DataSource = OperationController.getController().getListSoldeCoproprietaires(ckActif.Checked);
-            sourceData.Filter = getFiltre();
-            dataGridView.DataSource = sourceData;
+        var sortedCol = dataGridView.SortedColumn.Name;
+        var sortOrder = dataGridView.SortOrder.ToString();
+        var cols = dataGridView.Columns;
+        sourceData.DataSource = OperationController.getController().getListSoldeCoproprietaires(ckActif.Checked);
+        sourceData.Filter = getFiltre();
+        dataGridView.DataSource = sourceData;
 
-            if (sortOrder == nameof(ListSortDirection.Ascending))
-                dataGridView.Sort(cols[sortedCol], ListSortDirection.Ascending);
-            else
-                dataGridView.Sort(cols[sortedCol], ListSortDirection.Descending);
-            reportViewer1.Visible = false;
-            reportViewer2.Visible = false;
-            dataGridView.Visible = true;
-            dataGridView.ClearSelection();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
+        if (sortOrder == nameof(ListSortDirection.Ascending))
+            dataGridView.Sort(cols[sortedCol], ListSortDirection.Ascending);
+        else
+            dataGridView.Sort(cols[sortedCol], ListSortDirection.Descending);
+        reportViewer1.Visible = false;
+        reportViewer2.Visible = false;
+        dataGridView.Visible = true;
+        dataGridView.ClearSelection();
     }
 
     private void dataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -209,87 +202,80 @@ public partial class RetardsPaiementsForm : Form
         var relances = new List<RelanceEntite>[] { [], [], [], [] };
         var relancesRetard = new List<RelanceEntite>[] { [], [], [], [] };
 
-        try
-        {
-            var bHaveSelection = false;
-            var duplicatas = new List<string>();
-            foreach (DataGridViewRow rowGrid in dataGridView.Rows)
-                if (rowGrid.Cells["relance"].Value != null)
-                    if ((bool)rowGrid.Cells["relance"].Value)
-                    {
-                        var row = (DataRowView)rowGrid.DataBoundItem;
+        var bHaveSelection = false;
+        var duplicatas = new List<string>();
+        foreach (DataGridViewRow rowGrid in dataGridView.Rows)
+            if (rowGrid.Cells["relance"].Value != null)
+                if ((bool)rowGrid.Cells["relance"].Value)
+                {
+                    var row = (DataRowView)rowGrid.DataBoundItem;
 
-                        var type_retard = 0;
-                        if (rowGrid.Tag != null)
-                            type_retard = (int)rowGrid.Tag;
-                        else if (row["type_relance"] != null)
-                            type_retard = Convertir.ToInt(row["type_relance"]);
-                        if (row["duplicata"].ToString() == "1" && type_retard == 3)
-                            duplicatas.Add(row["id"].ToString());
-                        else
-                            relances[type_retard].Add(new RelanceEntite(row["immeuble_id"].ToString(),
-                                row["id"].ToString(), row["lot_id"].ToString(), type_retard));
-                        relancesRetard[type_retard].Add(new RelanceEntite(row["immeuble_id"].ToString(),
+                    var type_retard = 0;
+                    if (rowGrid.Tag != null)
+                        type_retard = (int)rowGrid.Tag;
+                    else if (row["type_relance"] != null)
+                        type_retard = Convertir.ToInt(row["type_relance"]);
+                    if (row["duplicata"].ToString() == "1" && type_retard == 3)
+                        duplicatas.Add(row["id"].ToString());
+                    else
+                        relances[type_retard].Add(new RelanceEntite(row["immeuble_id"].ToString(),
                             row["id"].ToString(), row["lot_id"].ToString(), type_retard));
-                        bHaveSelection = true;
-                    }
-
-            var type = 0;
-
-            var dt = DateOnly.FromDateTime(dtEdition.Value);
-
-            if (!bHaveSelection)
-            {
-                MessageBox.Show(@"Vous devez Cocher les éléments à relancer");
-                return;
-            }
-
-            if (MessageBox.Show(
-                    "Voulez vous mettre à jour les dates de Relances\r\nEt Générer les écritures correspondantes", "",
-                    MessageBoxButtons.YesNo) == DialogResult.Yes)
-            {
-                if (RelanceController.GenerateRelance(relancesRetard, dt))
-                    MessageBox.Show(@"Mise à jour effectuée");
-                btnGrid_Click(null, null);
-            }
-
-            foreach (var relance in relances)
-            {
-                var copros_ids = RelanceController.getQuotedCoproprietaireId(relance);
-                if (copros_ids != "")
-                {
-                    DataTable table = null;
-                    table = OperationController.getController()
-                        .GetDataForRelance(copros_ids, dt.ToShortDateString(), type);
-
-                    if (table != null) BaseApplication.PublipostageLettreWord(table, modele);
+                    relancesRetard[type_retard].Add(new RelanceEntite(row["immeuble_id"].ToString(),
+                        row["id"].ToString(), row["lot_id"].ToString(), type_retard));
+                    bHaveSelection = true;
                 }
 
-                type++;
-                if (type >= 2)
-                    modele = ParametresDB.getModeleOrCopyDefaultOne( "RELANCE3", Resources.relance3);
-            }
+        var type = 0;
 
-            if (duplicatas.Count > 0)
-            {
-                var copros_ids = RelanceController.getQuotedCoproprietaireId(duplicatas);
-                if (copros_ids != "")
-                {
-                    DataTable table = null;
-                    table = OperationController.getController()
-                        .GetDataForRelance(copros_ids, dt.ToShortDateString(), type);
+        var dt = DateOnly.FromDateTime(dtEdition.Value);
 
-                    if (table != null)
-                    {
-                        modele = ParametresDB.getModeleOrCopyDefaultOne("RELANCE4", Resources.relance4);
-                        BaseApplication.PublipostageLettreWord(table, modele);
-                    }
-                }
-            }
-        }
-        catch (Exception ex)
+        if (!bHaveSelection)
         {
-            MessageBox.Show(ex.Message);
+            MessageBox.Show(@"Vous devez Cocher les éléments à relancer");
+            return;
+        }
+
+        if (MessageBox.Show(
+                "Voulez vous mettre à jour les dates de Relances\r\nEt Générer les écritures correspondantes", "",
+                MessageBoxButtons.YesNo) == DialogResult.Yes)
+        {
+            if (RelanceController.GenerateRelance(relancesRetard, dt))
+                MessageBox.Show(@"Mise à jour effectuée");
+            btnGrid_Click(null, null);
+        }
+
+        foreach (var relance in relances)
+        {
+            var copros_ids = RelanceController.getQuotedCoproprietaireId(relance);
+            if (copros_ids != "")
+            {
+                DataTable table = null;
+                table = OperationController.getController()
+                    .GetDataForRelance(copros_ids, dt.ToShortDateString(), type);
+
+                if (table != null) BaseApplication.PublipostageLettreWord(table, modele);
+            }
+
+            type++;
+            if (type >= 2)
+                modele = ParametresDB.getModeleOrCopyDefaultOne( "RELANCE3", Resources.relance3);
+        }
+
+        if (duplicatas.Count > 0)
+        {
+            var copros_ids = RelanceController.getQuotedCoproprietaireId(duplicatas);
+            if (copros_ids != "")
+            {
+                DataTable table = null;
+                table = OperationController.getController()
+                    .GetDataForRelance(copros_ids, dt.ToShortDateString(), type);
+
+                if (table != null)
+                {
+                    modele = ParametresDB.getModeleOrCopyDefaultOne("RELANCE4", Resources.relance4);
+                    BaseApplication.PublipostageLettreWord(table, modele);
+                }
+            }
         }
     }
 

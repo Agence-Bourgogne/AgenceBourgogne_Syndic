@@ -79,13 +79,14 @@ public class SaisieReglementController : AbstractBaseController<SaisieReglementE
         adapter.SelectCommand.Parameters.AddWithValue("@liasse_id", liasse_id);
         adapter.SelectCommand.Parameters.AddWithValue("@statut", (int)GlobalConstantes.StatutOperation.Brouillon);
         var table = new DataTable();
+
         try
         {
             adapter.Fill(table);
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -106,6 +107,7 @@ public class SaisieReglementController : AbstractBaseController<SaisieReglementE
         adapter.SelectCommand.Parameters.AddWithValue("@liasse_id", liasse_id);
         adapter.SelectCommand.Parameters.AddWithValue("@nature_ref", ref_nature);
         adapter.SelectCommand.Parameters.AddWithValue("@statut", (int)GlobalConstantes.StatutOperation.Valide);
+
         var table = new DataTable();
         try
         {
@@ -113,7 +115,7 @@ public class SaisieReglementController : AbstractBaseController<SaisieReglementE
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -148,7 +150,7 @@ public class SaisieReglementController : AbstractBaseController<SaisieReglementE
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -306,7 +308,7 @@ public class SaisieReglementController : AbstractBaseController<SaisieReglementE
         catch (Exception ex)
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
 
         return rc;

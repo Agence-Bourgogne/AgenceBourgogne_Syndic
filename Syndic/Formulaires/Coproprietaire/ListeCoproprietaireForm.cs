@@ -139,24 +139,17 @@ public partial class ListeCoproprietaireForm : Form
 
     private void edition(CoproprietaireEntite entite)
     {
-        try
-        {
-            var form = new FicheCoproprietaireForm();
-            form.entite = entite;
-            if (!"".Equals(entite.id))
-                form.entite = controller.getEntiteById(entite.id);
+        var form = new FicheCoproprietaireForm();
+        form.entite = entite;
+        if (!"".Equals(entite.id))
+            form.entite = controller.getEntiteById(entite.id);
 
-            form.StartPosition = FormStartPosition.CenterScreen;
-            form.Icon = Icon;
-            form.ControlBox = true;
-            form.Show();
+        form.StartPosition = FormStartPosition.CenterScreen;
+        form.Icon = Icon;
+        form.ControlBox = true;
+        form.Show();
 
-            FillDataGrid();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
+        FillDataGrid();
     }
 
     private void dataGridView_KeyPress(object sender, KeyPressEventArgs e)
@@ -205,20 +198,13 @@ public partial class ListeCoproprietaireForm : Form
         {
             var fileName = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName() + ".csv");
 
-            try
-            {
-                BaseApplication.GenerateDataSource(table, fileName, Encoding.UTF8, true, true);
+            BaseApplication.GenerateDataSource(table, fileName, Encoding.UTF8, true, true);
 
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = fileName,
-                    UseShellExecute = true
-                });
-            }
-            catch (Exception ex)
+            Process.Start(new ProcessStartInfo
             {
-                MessageBox.Show(ex.Message);
-            }
+                FileName = fileName,
+                UseShellExecute = true
+            });
         }
     }
 

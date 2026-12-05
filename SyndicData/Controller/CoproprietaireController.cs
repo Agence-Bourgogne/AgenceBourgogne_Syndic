@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
-using System.Windows.Forms;
 using CommonProjectsPartners.Controller;
 using CommonProjectsPartners.Entites;
 using CommonProjectsPartners.Utils;
@@ -98,9 +97,9 @@ public class CoproprietaireController : AbstractBaseController<CoproprietaireEnt
         {
             adapter.Fill(table);
         }
-        catch (NpgsqlException e)
+        catch (NpgsqlException ex)
         {
-            MessageBox.Show(e.Message);
+            ex.DumpWarnUserAndResume();
             return null;
         }
 

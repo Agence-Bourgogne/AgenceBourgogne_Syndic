@@ -130,27 +130,19 @@ public partial class ListeFournisseurForm : Form
 
     private void edition(FournisseurEntite entite)
     {
-        try
-        {
-            updateEditMode(false);
-            var form = new FicheFournisseurForm();
+        updateEditMode(false);
+        var form = new FicheFournisseurForm();
 
-            form.entite = entite;
-            if (!"".Equals(entite.id))
-                form.entite = controller.getEntiteById(entite.id);
+        form.entite = entite;
+        if (!"".Equals(entite.id))
+            form.entite = controller.getEntiteById(entite.id);
 
-            form.Icon = Icon;
-            form.StartPosition = FormStartPosition.CenterScreen;
-            form.ControlBox = true;
-            form.Show();
+        form.Icon = Icon;
+        form.StartPosition = FormStartPosition.CenterScreen;
+        form.ControlBox = true;
+        form.Show();
 
-            //dataGridView.DataSource = controller.GetList();
-            FillDataGrid();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
+        FillDataGrid();
     }
 
     private void dataGridView_KeyPress(object sender, KeyPressEventArgs e)
@@ -181,7 +173,7 @@ public partial class ListeFournisseurForm : Form
     private void btnFiltre_Click(object sender, EventArgs e)
     {
         var form = new FindFournisseurForm();
-        var source = new BindingSource(); // (BindingSource)dataGridView.DataSource;
+        var source = new BindingSource();
         source.DataSource = dataGridView.DataSource;
         if (DialogResult.Cancel != form.ShowDialog())
         {

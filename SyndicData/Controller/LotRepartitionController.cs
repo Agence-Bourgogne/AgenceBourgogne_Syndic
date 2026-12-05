@@ -38,7 +38,6 @@ public class LotRepartitionController : AbstractBaseController<LotRepartitionEnt
         adapter.SelectCommand = new NpgsqlCommand(cmd, Database.GetInstance());
         adapter.SelectCommand.Parameters.AddWithValue("@immeuble_id", immeuble_id);
         adapter.SelectCommand.Parameters.AddWithValue("@reference", base_repart);
-        //            adapter.SelectCommand.Parameters.AddWithValue("@lot_id", lot_id);
 
         var table = new DataTable();
         try
@@ -47,7 +46,7 @@ public class LotRepartitionController : AbstractBaseController<LotRepartitionEnt
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -61,16 +60,16 @@ public class LotRepartitionController : AbstractBaseController<LotRepartitionEnt
 
         adapter.SelectCommand = new NpgsqlCommand(cmd, Database.GetInstance());
         adapter.SelectCommand.Parameters.AddWithValue("@immeuble_id", immeuble_id);
-//            adapter.SelectCommand.Parameters.AddWithValue("@lot_id", lot_id);
 
         var table = new DataTable();
+
         try
         {
             adapter.Fill(table);
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 

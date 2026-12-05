@@ -55,10 +55,10 @@ public partial class FicheRepartLot : Form
                     trx.Commit();
                     MessageBox.Show(@"Suppressions effectuées");
                 }
-                catch (Exception ex)
+                catch
                 {
                     trx.Rollback();
-                    MessageBox.Show(ex.Message);
+                    throw;
                 }
             }
         }

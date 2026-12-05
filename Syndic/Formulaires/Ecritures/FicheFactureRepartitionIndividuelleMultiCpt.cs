@@ -52,70 +52,63 @@ public partial class FicheFactureRepartitionIndividuelleMultiCpt : Form
 
     private void FillDataGrid()
     {
-        try
+        var table = OperationController.getController().getOperationFromSaisie(saisie.id);
+        var repart = RepartIndividuelleController.getController().getRepartFromSaisie(saisie.id);
+        var bFromSaisie = true;
+        if (repart == null || repart.Rows.Count < 1)
         {
-            var table = OperationController.getController().getOperationFromSaisie(saisie.id);
-            var repart = RepartIndividuelleController.getController().getRepartFromSaisie(saisie.id);
-            var bFromSaisie = true;
-            if (repart == null || repart.Rows.Count < 1)
-            {
-                repart = RepartIndividuelleController.getController().getLastRepartFromSaisie(saisie.immeuble_id,
-                    saisie.base_repart, GlobalConstantes.TypeSaisie.Facture);
-                bFromSaisie = false;
-            }
+            repart = RepartIndividuelleController.getController().getLastRepartFromSaisie(saisie.immeuble_id,
+                saisie.base_repart, GlobalConstantes.TypeSaisie.Facture);
+            bFromSaisie = false;
+        }
 
-            if (repart != null && repart.Rows.Count > 0)
-                tbGlobal.Text = repart.Rows[0]["global"].ToString();
+        if (repart != null && repart.Rows.Count > 0)
+            tbGlobal.Text = repart.Rows[0]["global"].ToString();
 
-            tbMontantTotal.Text = saisie.montant.ToString();
-            var currentLotId = "";
-            var currentColor = Color.LightBlue;
-            foreach (DataGridViewRow rowItem in dataGridViewLots.Rows)
-            {
-                var rowGrid = (DataRowView)rowItem.DataBoundItem;
-                foreach (DataRow row in table.Rows)
-                    if (rowGrid["id"].ToString() == row["lot_id"].ToString() &&
-                        (int)rowGrid["ref_cpt"] == (int)row["ref_cpt"])
-                    {
-                        rowGrid["montant"] = (decimal)row["debit"] == 0 ? null : row["debit"];
-                        rowItem.Tag = row;
-                        break;
-                    }
-
-                foreach (DataRow row in repart.Rows)
-                    if (rowGrid["id"].ToString() == row["lot_id"].ToString() &&
-                        (int)rowGrid["ref_cpt"] == (int)row["ref_cpt"])
-                    {
-                        if (bFromSaisie)
-                        {
-                            rowGrid["ancien"] = Convert.ToInt64(row["ancien"]);
-                            rowGrid["nouveau"] = row["nouveau"];
-                            rowGrid["index"] = row["index"];
-                            rowItem.Cells["index"].Tag = row;
-                        }
-                        else
-                        {
-                            rowGrid["ancien"] =
-                                Convert.ToInt64(row["nouveau"] == null ? row["ancien"] : row["nouveau"]);
-                        }
-
-                        dataGridViewLots_CellEndEdit(dataGridViewLots,
-                            new DataGridViewCellEventArgs(rowItem.Cells["index"].ColumnIndex, rowItem.Index));
-                        break;
-                    }
-
-                if (currentLotId != rowGrid["id"].ToString())
+        tbMontantTotal.Text = saisie.montant.ToString();
+        var currentLotId = "";
+        var currentColor = Color.LightBlue;
+        foreach (DataGridViewRow rowItem in dataGridViewLots.Rows)
+        {
+            var rowGrid = (DataRowView)rowItem.DataBoundItem;
+            foreach (DataRow row in table.Rows)
+                if (rowGrid["id"].ToString() == row["lot_id"].ToString() &&
+                    (int)rowGrid["ref_cpt"] == (int)row["ref_cpt"])
                 {
-                    currentColor = currentColor == Color.LightBlue ? Color.White : Color.LightBlue;
-                    currentLotId = rowGrid["id"].ToString();
+                    rowGrid["montant"] = (decimal)row["debit"] == 0 ? null : row["debit"];
+                    rowItem.Tag = row;
+                    break;
                 }
 
-                rowItem.DefaultCellStyle.BackColor = currentColor;
+            foreach (DataRow row in repart.Rows)
+                if (rowGrid["id"].ToString() == row["lot_id"].ToString() &&
+                    (int)rowGrid["ref_cpt"] == (int)row["ref_cpt"])
+                {
+                    if (bFromSaisie)
+                    {
+                        rowGrid["ancien"] = Convert.ToInt64(row["ancien"]);
+                        rowGrid["nouveau"] = row["nouveau"];
+                        rowGrid["index"] = row["index"];
+                        rowItem.Cells["index"].Tag = row;
+                    }
+                    else
+                    {
+                        rowGrid["ancien"] =
+                            Convert.ToInt64(row["nouveau"] == null ? row["ancien"] : row["nouveau"]);
+                    }
+
+                    dataGridViewLots_CellEndEdit(dataGridViewLots,
+                        new DataGridViewCellEventArgs(rowItem.Cells["index"].ColumnIndex, rowItem.Index));
+                    break;
+                }
+
+            if (currentLotId != rowGrid["id"].ToString())
+            {
+                currentColor = currentColor == Color.LightBlue ? Color.White : Color.LightBlue;
+                currentLotId = rowGrid["id"].ToString();
             }
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
+
+            rowItem.DefaultCellStyle.BackColor = currentColor;
         }
     }
 
@@ -289,10 +282,10 @@ public partial class FicheFactureRepartitionIndividuelleMultiCpt : Form
             DialogResult = DialogResult.OK;
             Close();
         }
-        catch (Exception ex)
+        catch
         {
-            MessageBox.Show(ex.Message);
             Database.RollBackTransaction(trx);
+            throw;
         }
     }
 }

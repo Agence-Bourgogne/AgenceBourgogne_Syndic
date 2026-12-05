@@ -563,7 +563,7 @@ public partial class OperationsGestionForm : Form, ICommonChangedListener
             catch (Exception ex)
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
 

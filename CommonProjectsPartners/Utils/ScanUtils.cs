@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Drawing;
 using System.Reflection;
-using System.Windows.Forms;
 using NTwain;
 using NTwain.Data;
 
@@ -47,7 +46,7 @@ public class ScanUtils
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
     }
 }

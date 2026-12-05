@@ -2,7 +2,6 @@
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using EspaceSyndic.Utils;
 using JetBrains.Annotations;
 using SyndicData.Controller;
 using SyndicData.Entites.ExerciceComptable;
@@ -199,10 +198,6 @@ public partial class GrandLivreForm : Form
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Asterisk
             );
-        }
-        catch(Exception exception)
-        {
-            exception.DumpWarnUserAndResume();
         }
         finally
         {

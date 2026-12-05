@@ -103,7 +103,7 @@ public partial class NouvelExerciceOnlyForm : Form
         catch (Exception ex)
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
             return false;
         }
     }

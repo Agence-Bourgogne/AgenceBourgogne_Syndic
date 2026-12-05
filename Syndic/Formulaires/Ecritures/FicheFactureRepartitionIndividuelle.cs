@@ -44,25 +44,6 @@ public partial class FicheFactureRepartitionIndividuelle : Form
         btnEnter.Width = 0;
         getBasesCompteurs();
 
-        //DataTable multiCpt  = null;
-        //if (base_compteur.Contains(saisie.base_repart))
-        //{
-        //multiCpt = LotRepartitionController.getController().GetLotRepartitionCompteur(immeuble.id, saisie.base_repart);
-        //}
-
-
-        //if ( multiCpt != null && multiCpt.Rows.Count > 0 )
-        //{
-        //    DataTable listeLot = LotDescriptionController.getController().getDataGridListeLotDescriptionCpt(immeuble, true, true, true);
-        //    //foreach ( DataRow row in multiCpt.Rows)
-        //    //{
-        //    //    DataRow newRow = listeLot.NewRow();
-        //    //    newRow.ItemArray = row.ItemArray.Clone() as object[];
-        //    //    listeLot.ImportRow(newRow);
-        //    //}
-        //    dataGridViewLots.DataSource = listeLot;
-        //}
-        //else
         dataGridViewLots.DataSource = LotDescriptionController.getController()
             .getDataGridListeLotDescription(immeuble, true, true, true);
         var cols = dataGridViewLots.Columns;
@@ -100,67 +81,60 @@ public partial class FicheFactureRepartitionIndividuelle : Form
 
     protected void FillDataGrid()
     {
-        try
+        var table = OperationController.getController().getOperationFromSaisie(saisie.id);
+        var repart = RepartIndividuelleController.getController().getRepartFromSaisie(saisie.id);
+        var bFromSaisie = true;
+        if (repart == null || repart.Rows.Count < 1)
         {
-            var table = OperationController.getController().getOperationFromSaisie(saisie.id);
-            var repart = RepartIndividuelleController.getController().getRepartFromSaisie(saisie.id);
-            var bFromSaisie = true;
-            if (repart == null || repart.Rows.Count < 1)
+            repart = RepartIndividuelleController.getController().getLastRepartFromSaisie(saisie.immeuble_id,
+                saisie.base_repart, GlobalConstantes.TypeSaisie.Facture);
+            if (base_compteurFixes.Contains(saisie.base_repart))
             {
-                repart = RepartIndividuelleController.getController().getLastRepartFromSaisie(saisie.immeuble_id,
-                    saisie.base_repart, GlobalConstantes.TypeSaisie.Facture);
-                if (base_compteurFixes.Contains(saisie.base_repart))
+                var totalRepart = RepartIndividuelleController.getController()
+                    .getFactureRepartFromAppel(immeuble.id, saisie.base_repart, saisie.date_reference);
+                repart = totalRepart;
+            }
+
+            bFromSaisie = false;
+        }
+
+        if (repart != null && repart.Rows.Count > 0)
+            tbGlobal.Text = repart.Rows[0]["global"].ToString();
+        tbMontantTotal.Text = saisie.montant.ToString();
+
+        foreach (DataGridViewRow rowItem in dataGridViewLots.Rows)
+        {
+            var rowGrid = (DataRowView)rowItem.DataBoundItem;
+            foreach (DataRow row in table.Rows)
+                if (rowGrid["id"].ToString() == row["lot_id"].ToString())
                 {
-                    var totalRepart = RepartIndividuelleController.getController()
-                        .getFactureRepartFromAppel(immeuble.id, saisie.base_repart, saisie.date_reference);
-                    repart = totalRepart;
+                    rowGrid["montant"] = (decimal)row["debit"] == 0 ? null : row["debit"];
+                    rowItem.Tag = row;
+                    break;
                 }
 
-                bFromSaisie = false;
-            }
-
-            if (repart != null && repart.Rows.Count > 0)
-                tbGlobal.Text = repart.Rows[0]["global"].ToString();
-            tbMontantTotal.Text = saisie.montant.ToString();
-
-            foreach (DataGridViewRow rowItem in dataGridViewLots.Rows)
-            {
-                var rowGrid = (DataRowView)rowItem.DataBoundItem;
-                foreach (DataRow row in table.Rows)
-                    if (rowGrid["id"].ToString() == row["lot_id"].ToString())
+            foreach (DataRow row in repart.Rows)
+                if (rowGrid["id"].ToString() == row["lot_id"].ToString())
+                {
+                    if (bFromSaisie)
                     {
-                        rowGrid["montant"] = (decimal)row["debit"] == 0 ? null : row["debit"];
-                        rowItem.Tag = row;
-                        break;
+                        rowGrid["ancien"] = row["ancien"];
+                        rowGrid["nouveau"] = row["nouveau"];
+                        rowGrid["index"] = row["index"];
+                        rowItem.Cells["index"].Tag = row;
                     }
-
-                foreach (DataRow row in repart.Rows)
-                    if (rowGrid["id"].ToString() == row["lot_id"].ToString())
+                    else
                     {
-                        if (bFromSaisie)
-                        {
-                            rowGrid["ancien"] = row["ancien"];
-                            rowGrid["nouveau"] = row["nouveau"];
+                        if (base_compteurFixes.Contains(saisie.base_repart))
                             rowGrid["index"] = row["index"];
-                            rowItem.Cells["index"].Tag = row;
-                        }
                         else
-                        {
-                            if (base_compteurFixes.Contains(saisie.base_repart))
-                                rowGrid["index"] = row["index"];
-                            else
-                                rowGrid["ancien"] = row["nouveau"] == null ? row["ancien"] : row["nouveau"];
-                        }
-
-                        dataGridViewLots_CellEndEdit(dataGridViewLots,
-                            new DataGridViewCellEventArgs(rowItem.Cells["index"].ColumnIndex, rowItem.Index));
-                        break;
+                            rowGrid["ancien"] = row["nouveau"] == null ? row["ancien"] : row["nouveau"];
                     }
-            }
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
+
+                    dataGridViewLots_CellEndEdit(dataGridViewLots,
+                        new DataGridViewCellEventArgs(rowItem.Cells["index"].ColumnIndex, rowItem.Index));
+                    break;
+                }
         }
     }
 
@@ -240,10 +214,10 @@ public partial class FicheFactureRepartitionIndividuelle : Form
             DialogResult = DialogResult.OK;
             Close();
         }
-        catch (Exception ex)
+        catch
         {
-            MessageBox.Show(ex.Message);
             trx.Rollback();
+            throw;
         }
     }
 
@@ -333,8 +307,6 @@ public partial class FicheFactureRepartitionIndividuelle : Form
             var form = new TitreRepartImmeubleForm();
             form.immeuble_id = immeuble.id;
             form.ShowDialog();
-            //DataTable repartition_immeuble = immeuble.getRepartitionImmeuble();
-            //RepartitionControlsWindows.ShowRepartitionImmeuble(dataGridView, repartition_immeuble);
         }
         else
         {

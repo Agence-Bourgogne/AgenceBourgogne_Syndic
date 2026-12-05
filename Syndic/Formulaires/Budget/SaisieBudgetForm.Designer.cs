@@ -214,7 +214,6 @@ namespace EspaceSyndic.Formulaires.Budget
             this.tbBase.Name = "tbBase";
             this.tbBase.Size = new System.Drawing.Size(55, 20);
             this.tbBase.TabIndex = 5;
-            this.tbBase.Validating += new System.ComponentModel.CancelEventHandler(this.tbBase_Validating);
             // 
             // lblBase
             // 

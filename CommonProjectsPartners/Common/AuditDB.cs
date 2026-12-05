@@ -54,7 +54,7 @@ public static class AuditDB
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                ex.DumpWarnUserAndResume();
                 break;
             }
         }

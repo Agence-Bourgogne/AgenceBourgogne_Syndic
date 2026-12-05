@@ -34,20 +34,13 @@ public partial class ImprimerListeReglementForm : Form
         if (string.IsNullOrEmpty(liasseId))
             MessageBox.Show(@"Vous n'avez pas selectionné de liasse");
 
-        try
-        {
-            reportViewer1.LoadExplicitlySubReport("ListeReglementDetailReport");
+        reportViewer1.LoadExplicitlySubReport("ListeReglementDetailReport");
 
-            saisieremisechequeBindingSource.DataSource = SaisieReglementController.getController()
-                .GetListeReglementValideFromNature(liasseId, cbReg.SelectedValue!.ToString());
+        saisieremisechequeBindingSource.DataSource = SaisieReglementController.getController()
+            .GetListeReglementValideFromNature(liasseId, cbReg.SelectedValue!.ToString());
 
-            reportViewer1.LocalReport.SubreportProcessing += SubreportProcessingEventHandler;
-            reportViewer1.RefreshReport();
-        }
-        catch (Exception ex)
-        {
-            ex.DumpWarnUserAndResume();
-        }
+        reportViewer1.LocalReport.SubreportProcessing += SubreportProcessingEventHandler;
+        reportViewer1.RefreshReport();
     }
 
     private static void SubreportProcessingEventHandler(object sender, SubreportProcessingEventArgs e)

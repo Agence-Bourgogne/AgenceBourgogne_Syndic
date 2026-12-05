@@ -141,21 +141,14 @@ public partial class ImprimerBilanComptableForm : Form
 
     private void btnRapport_Click(object sender, EventArgs e)
     {
-        try
-        {
-            reportViewer1.LoadExplicitlySubReport("CompteGestionGeneralReport");
-            reportViewer1.LoadExplicitlySubReport("ReleveGeneralOperationGestionReport");
-            reportViewer1.LoadExplicitlySubReport("AutreOperationReport");
-            reportViewer1.LoadExplicitlySubReport("CompteExploitationReport");
-            reportViewer1.LoadExplicitlySubReport("SituationTresorerieReport");
+        reportViewer1.LoadExplicitlySubReport("CompteGestionGeneralReport");
+        reportViewer1.LoadExplicitlySubReport("ReleveGeneralOperationGestionReport");
+        reportViewer1.LoadExplicitlySubReport("AutreOperationReport");
+        reportViewer1.LoadExplicitlySubReport("CompteExploitationReport");
+        reportViewer1.LoadExplicitlySubReport("SituationTresorerieReport");
 
-            CreateReport();
-            reportViewer1.RefreshReport();
-        }
-        catch (Exception exception)
-        {
-            exception.DumpWarnUserAndResume();
-        }
+        CreateReport();
+        reportViewer1.RefreshReport();
     }
 
     private void CreateReport()

@@ -382,63 +382,57 @@ public partial class FicheAppelDeFondForm : Form
         if (rowGrid != null)
         {
             var row = rowGrid.Row;
-            try
+
+            var saisie = SaisieAppelFondController.getController().getEntiteById(row["id"].ToString());
+            if (saisie != null)
             {
-                var saisie = SaisieAppelFondController.getController().getEntiteById(row["id"].ToString());
-                if (saisie != null)
+                saisie_id = saisie.id;
+                var immeuble_repart = ImmeubleRepartitionController.getController()
+                    .getRepartFromImmeubleBase(immeuble.id, tbBase.Text);
+                if (immeuble_repart == null) return;
+
+                var oldBase = saisie.base_repart;
+
+                if (tbBase.Text != oldBase)
                 {
-                    saisie_id = saisie.id;
-                    var immeuble_repart = ImmeubleRepartitionController.getController()
-                        .getRepartFromImmeubleBase(immeuble.id, tbBase.Text);
-                    if (immeuble_repart == null) return;
-
-                    var oldBase = saisie.base_repart;
-
-                    if (tbBase.Text != oldBase)
+                    var old_repart = ImmeubleRepartitionController.getController()
+                        .getRepartFromImmeubleBase(immeuble.id, saisie.base_repart);
+                    if (old_repart.type_ventilation != immeuble_repart.type_ventilation)
                     {
-                        var old_repart = ImmeubleRepartitionController.getController()
-                            .getRepartFromImmeubleBase(immeuble.id, saisie.base_repart);
-                        if (old_repart.type_ventilation != immeuble_repart.type_ventilation)
-                        {
-                            MessageBox.Show("""
-                                            Vous ne pouvez pas changer de base si le type de répartition change 
-                                            Vous devez supprimer l'écriture
-                                            """);
-                            return;
-                        }
+                        MessageBox.Show("""
+                                        Vous ne pouvez pas changer de base si le type de répartition change 
+                                        Vous devez supprimer l'écriture
+                                        """);
+                        return;
                     }
+                }
 
-                    saisie = FillSaisieFromForm(saisie);
+                saisie = FillSaisieFromForm(saisie);
 
-                    if (immeuble_repart.type_ventilation == (int)GlobalConstantes.TypeRepartition.Individuelle)
+                if (immeuble_repart.type_ventilation == (int)GlobalConstantes.TypeRepartition.Individuelle)
+                {
+                    if (tbBase.Text == "80")
                     {
-                        if (tbBase.Text == "80")
-                        {
-                            SaisieAppelFondController.getController().UpdateSaisieAndLot(saisie, immeuble.id,
-                                tbLot.Text, Convertir.ToDecimal(tbMontant.Text));
-                        }
-                        else
-                        {
-                            var form = new FicheAppelDeFondRepartitionIndividuelle();
-                            form.saisie = saisie;
-                            form.immeuble = immeuble;
-                            form.ShowDialog();
-                        }
+                        SaisieAppelFondController.getController().UpdateSaisieAndLot(saisie, immeuble.id,
+                            tbLot.Text, Convertir.ToDecimal(tbMontant.Text));
                     }
                     else
                     {
-                        SaisieAppelFondController.getController().InsertOrUpdate(saisie);
+                        var form = new FicheAppelDeFondRepartitionIndividuelle();
+                        form.saisie = saisie;
+                        form.immeuble = immeuble;
+                        form.ShowDialog();
                     }
-
-                    ClearFicheSaisie();
-
-                    FillDatagridEcritures();
-                    tbRefImmeuble.Focus();
                 }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
+                else
+                {
+                    SaisieAppelFondController.getController().InsertOrUpdate(saisie);
+                }
+
+                ClearFicheSaisie();
+
+                FillDatagridEcritures();
+                tbRefImmeuble.Focus();
             }
         }
     }
@@ -503,48 +497,43 @@ public partial class FicheAppelDeFondForm : Form
         saisie.numero_operation = numero_operation;
         saisie = FillSaisieFromForm(saisie);
         saisie.statut = (int)GlobalConstantes.StatutOperation.Brouillon;
-        try
+
+        var immeuble_repart = ImmeubleRepartitionController.getController()
+            .getEntiteFromField("reference", tbBase.Text);
+
+        if (immeuble_repart == null) return;
+        if (immeuble_repart.type_ventilation == (int)GlobalConstantes.TypeRepartition.Individuelle)
         {
-            var immeuble_repart = ImmeubleRepartitionController.getController()
-                .getEntiteFromField("reference", tbBase.Text);
-            if (immeuble_repart == null) return;
-            if (immeuble_repart.type_ventilation == (int)GlobalConstantes.TypeRepartition.Individuelle)
+            if (tbBase.Text == "80")
             {
-                if (tbBase.Text == "80")
-                {
-                    SaisieAppelFondController.getController().UpdateSaisieAndLot(saisie, immeuble.id, tbLot.Text,
-                        Convertir.ToDecimal(tbMontant.Text));
-                }
-                else
-                {
-                    var form = new FicheAppelDeFondRepartitionIndividuelle();
-                    form.saisie = saisie;
-                    form.immeuble = immeuble;
-                    if (DialogResult.Cancel == form.ShowDialog())
-                        bNewLiasse = false;
-                }
+                SaisieAppelFondController.getController().UpdateSaisieAndLot(saisie, immeuble.id, tbLot.Text,
+                    Convertir.ToDecimal(tbMontant.Text));
             }
             else
             {
-                SaisieAppelFondController.getController().InsertOrUpdate(saisie);
+                var form = new FicheAppelDeFondRepartitionIndividuelle();
+                form.saisie = saisie;
+                form.immeuble = immeuble;
+                if (DialogResult.Cancel == form.ShowDialog())
+                    bNewLiasse = false;
             }
-
-            if (bNewLiasse)
-                LiasseController.getController().InsertOrUpdate(liasse);
-
-            ClearFicheSaisie();
-            if (bNewLiasse)
-                selectComboLiasse(liasse_id);
-
-            saisie_id = saisie.id;
-
-            FillDatagridEcritures();
-            tbRefImmeuble.Focus();
         }
-        catch (Exception ex)
+        else
         {
-            MessageBox.Show(ex.Message);
+            SaisieAppelFondController.getController().InsertOrUpdate(saisie);
         }
+
+        if (bNewLiasse)
+            LiasseController.getController().InsertOrUpdate(liasse);
+
+        ClearFicheSaisie();
+        if (bNewLiasse)
+            selectComboLiasse(liasse_id);
+
+        saisie_id = saisie.id;
+
+        FillDatagridEcritures();
+        tbRefImmeuble.Focus();
     }
 
     private void FicheAppelDeFondForm_FormClosing(object sender, FormClosingEventArgs e)

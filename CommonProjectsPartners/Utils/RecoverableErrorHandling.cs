@@ -4,9 +4,9 @@ using System.IO;
 using System.Text;
 using System.Windows.Forms;
 
-namespace EspaceSyndic.Utils;
+namespace CommonProjectsPartners.Utils;
 
-internal static class RecoverableErrorHandling
+public static class RecoverableErrorHandling
 {
     public static void DumpWarnUserAndResume<T>(this T exception) where T : Exception
     {

@@ -39,19 +39,12 @@ public partial class FeuillePresencePrintForm : Form
             new("DateAssemblee", dtAssemblee.Value.ToShortDateString())
         };
 
-        try
-        {
-            reportViewer1.LoadExplicitlySubReport("FeuillePresence");
-            reportViewer1.LocalReport.DataSources.Clear();
-            reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("CoproImmeubleDSet",
-                CoproprietaireController.GetController().CoproprietaireImmeubleDescription(immeuble.id)));
-            reportViewer1.LocalReport.SetParameters(parameters);
-            reportViewer1.RefreshReport();
-        }
-        catch (Exception ex)
-        {
-            ex.DumpWarnUserAndResume();
-        }
+        reportViewer1.LoadExplicitlySubReport("FeuillePresence");
+        reportViewer1.LocalReport.DataSources.Clear();
+        reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("CoproImmeubleDSet",
+            CoproprietaireController.GetController().CoproprietaireImmeubleDescription(immeuble.id)));
+        reportViewer1.LocalReport.SetParameters(parameters);
+        reportViewer1.RefreshReport();
     }
 
     private void tbRefImmeuble_Validating(object sender, CancelEventArgs e)

@@ -122,7 +122,7 @@ public static class RelanceController
         catch (Exception ex)
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
 
         return rc;

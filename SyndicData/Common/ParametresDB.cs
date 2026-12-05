@@ -3,7 +3,6 @@ using Npgsql;
 using System;
 using System.Data;
 using System.IO;
-using System.Resources;
 using System.Windows.Forms;
 
 namespace SyndicData.Common;
@@ -23,9 +22,9 @@ public static class ParametresDB
                 adapter.SelectCommand = new NpgsqlCommand(cmd, Database.GetInstance());
                 adapter.Fill(tableParametres);
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                MessageBox.Show(e.Message);
+                ex.DumpWarnUserAndResume();
             }
         }
     }
@@ -82,9 +81,9 @@ public static class ParametresDB
             sqlCmd.Parameters.AddWithValue("@code", code);
             adapter.Fill(table);
         }
-        catch (Exception e)
+        catch (Exception ex)
         {
-            MessageBox.Show(e.Message);
+            ex.DumpWarnUserAndResume();
         }
 
         return table;

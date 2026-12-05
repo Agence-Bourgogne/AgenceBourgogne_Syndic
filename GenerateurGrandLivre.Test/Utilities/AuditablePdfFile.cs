@@ -22,7 +22,7 @@ internal class AuditablePdfFile
                 _ = _pdfDocument.Value;
                 return true;
             }
-            catch (Exception e)
+            catch
             {
                 return false;
             }

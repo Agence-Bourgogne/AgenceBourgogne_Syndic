@@ -47,7 +47,7 @@ public class ImmeubleRepartitionController : AbstractBaseController<ImmeubleRepa
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
     }
@@ -139,7 +139,7 @@ public class ImmeubleRepartitionController : AbstractBaseController<ImmeubleRepa
         {
             trx.Rollback();
             rc = false;
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
         }
 
         return rc;
@@ -183,7 +183,7 @@ public class ImmeubleRepartitionController : AbstractBaseController<ImmeubleRepa
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
     }

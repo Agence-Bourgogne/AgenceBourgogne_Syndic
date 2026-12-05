@@ -110,16 +110,9 @@ public partial class UtilisateurFicheForm : Form
         if (saveForm(true, false) == DialogResult.Cancel)
             return;
 
-        try
-        {
-            var entite = getEntite(where);
-            if (entite != null)
-                setFicheValues(entite);
-        }
-        catch (Exception)
-        {
-            MessageBox.Show(message);
-        }
+        var entite = getEntite(where);
+        if (entite != null)
+            setFicheValues(entite);
     }
 
     private void cbRole_SelectedIndexChanged(object sender, EventArgs e)

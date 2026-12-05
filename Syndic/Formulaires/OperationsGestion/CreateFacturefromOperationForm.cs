@@ -129,10 +129,10 @@ public partial class CreateFacturefromOperationForm : Form
             MessageBox.Show(@"Modification enregistrées");
             Close();
         }
-        catch (Exception ex)
+        catch
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
     }
 

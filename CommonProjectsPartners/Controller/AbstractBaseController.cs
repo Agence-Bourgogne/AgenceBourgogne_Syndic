@@ -53,7 +53,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -74,7 +74,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -91,7 +91,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -166,14 +166,9 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
                     }
                 }
             }
-            catch (NpgsqlException e)
-            {
-                MessageBox.Show(e.Message);
-                return false;
-            }
             catch (Exception e)
             {
-                MessageBox.Show(e.Message);
+                e.DumpWarnUserAndResume();
                 return false;
             }
         }
@@ -207,25 +202,17 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
                 adapter.SelectCommand.Parameters.AddWithValue(parameter.ParameterName, parameter.NpgsqlValue);
 
         var table = new DataTable();
-        try
-        {
-            adapter.Fill(table);
-            if (table.Rows.Count > 0)
-            {
-                var row = table.Rows[0];
-                entite = new TENTITE();
-                entite.setValues(row);
-                return entite;
-            }
 
-            return null;
-        }
-        catch (NpgsqlException e)
+        adapter.Fill(table);
+        if (table.Rows.Count > 0)
         {
-            MessageBox.Show(e.Message);
+            var row = table.Rows[0];
+            entite = new TENTITE();
+            entite.setValues(row);
+            return entite;
         }
 
-        return entite;
+        return null;
     }
 
     public DataTable getDataTable(string where, List<NpgsqlParameter> parameters = null)
@@ -241,17 +228,8 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
                 adapter.SelectCommand.Parameters.AddWithValue(parameter.ParameterName, parameter.NpgsqlValue);
 
         var table = new DataTable();
-        try
-        {
-            adapter.Fill(table);
-            return table;
-        }
-        catch (NpgsqlException e)
-        {
-            MessageBox.Show(e.Message);
-        }
-
-        return null;
+        adapter.Fill(table);
+        return table;
     }
 
     public bool InsertOrUpdate(TENTITE entite)
@@ -296,17 +274,10 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         var sqlCmd = new NpgsqlCommand(cmd, cnx);
         entite.SetInsertOrUpdateParameters(sqlCmd);
 
-        try
-        {
-            sqlCmd.ExecuteNonQuery();
-            AuditDB.Log(operation, entite, getSchema(), _timeProvider.GetLocalNow().DateTime, BaseApplication.AuditString);
-            entite.isNew = false;
-            rc = true;
-        }
-        catch (Exception e)
-        {
-            MessageBox.Show(e.Message);
-        }
+        sqlCmd.ExecuteNonQuery();
+        AuditDB.Log(operation, entite, getSchema(), _timeProvider.GetLocalNow().DateTime, BaseApplication.AuditString);
+        entite.isNew = false;
+        rc = true;
 
         return rc;
     }
@@ -328,7 +299,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -341,18 +312,11 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         var cmd = $"delete from {getSchemaTable()} where id = @id";
         if (cnx == null)
             cnx = Database.GetInstance();
+
         var sqlCmd = new NpgsqlCommand(cmd, cnx);
-        try
-        {
-            sqlCmd.Parameters.AddWithValue("@id", entite.id);
-            var nb = sqlCmd.ExecuteNonQuery();
-            AuditDB.Log(AuditDB.Operation.Delete, entite, getSchema(), _timeProvider.GetLocalNow().DateTime, BaseApplication.AuditString);
-            rc = nb > 0;
-        }
-        catch (Exception e)
-        {
-            MessageBox.Show(e.Message);
-        }
+        sqlCmd.Parameters.AddWithValue("@id", entite.id);
+        var nb = sqlCmd.ExecuteNonQuery();
+        AuditDB.Log(AuditDB.Operation.Delete, entite, getSchema(), _timeProvider.GetLocalNow().DateTime, BaseApplication.AuditString);
     }
 
     public bool ExecuteNonQuery(string cmd, List<NpgsqlParameter> parameters = null)
@@ -361,19 +325,13 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         if (cnx == null)
             cnx = Database.GetInstance();
         var sqlCmd = new NpgsqlCommand(cmd, cnx);
-        try
-        {
-            if (parameters != null)
-                foreach (var parameter in parameters)
-                    sqlCmd.Parameters.AddWithValue(parameter.ParameterName, parameter.NpgsqlValue);
 
-            var nb = sqlCmd.ExecuteNonQuery();
-            rc = nb > 0;
-        }
-        catch (Exception e)
-        {
-            MessageBox.Show(e.Message);
-        }
+        if (parameters != null)
+            foreach (var parameter in parameters)
+                sqlCmd.Parameters.AddWithValue(parameter.ParameterName, parameter.NpgsqlValue);
+
+        var nb = sqlCmd.ExecuteNonQuery();
+        rc = nb > 0;
 
         return rc;
     }
@@ -395,7 +353,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         }
         catch (Exception e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -432,7 +390,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 

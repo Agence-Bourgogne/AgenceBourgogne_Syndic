@@ -170,119 +170,111 @@ public partial class ReleveIndividuelsPrintForm : Form, ICommonChangedListener
             }
 
         var bDetail = ckDetail.Checked;
-        try
+
+        var row2Update = -1;
+        foreach (DataRow row in releve.Rows)
         {
-            var row2Update = -1;
-            foreach (DataRow row in releve.Rows)
+            var debit = (decimal)row["debit"];
+
+            if (debit != 0)
+                row["charge_loc"] = (decimal)row["debit"] * (decimal)row["charge_loc"] / 100;
+            else
+                row["charge_loc"] = (decimal)row["credit"] * -1 * (decimal)row["charge_loc"] / 100;
+
+            var rowItem = row.ItemArray;
+            rowItem[10] = Math.Abs((decimal)rowItem[10]);
+
+            if (bDetail)
+                copro_id = "";
+            var ref_cpt = Convertir.ToInt(row["ref_cpt"].ToString());
+            if (copro_id != row["ref_copro"].ToString())
             {
-                var debit = (decimal)row["debit"];
+                tableCondense.Rows.Add(rowItem);
+                copro_id = row["ref_copro"].ToString();
+                fournisseur = row["fournisseur"].ToString();
+                nature_id = row["ref_nature"].ToString();
+                base_repart = row["base_repart"].ToString();
+                row2Update = -1;
+            }
+            else if (fournisseur != row["fournisseur"].ToString())
+            {
+                tableCondense.Rows.Add(rowItem);
+                nature_id = row["ref_nature"].ToString();
+                fournisseur = row["fournisseur"].ToString();
+                base_repart = row["base_repart"].ToString();
+                row2Update = -1;
+            }
+            else if (nature_id != row["ref_nature"].ToString() || !isCumulable(row["ref_nature"].ToString()))
+            {
+                tableCondense.Rows.Add(rowItem);
+                nature_id = row["ref_nature"].ToString();
+                base_repart = row["base_repart"].ToString();
+                row2Update = -1;
+            }
+            else if (base_repart != row["base_repart"].ToString())
+            {
+                tableCondense.Rows.Add(rowItem);
+                base_repart = row["base_repart"].ToString();
+                row2Update = -1;
+            }
+            else
+            {
+                var current = tableCondense.Rows.Count - 1;
+                var oldItem = tableCondense.Rows[current].ItemArray;
+                //                                    if (!IsBaseCompteur(base_repart))
+                if (!IsBaseCompteur(oldItem[2].ToString()) && !IsBaseCompteur(base_repart))
+                {
+                    oldItem[5] = ".";
+                    var value = Convertir.ToDecimal(oldItem[8]) + Convertir.ToDecimal(rowItem[8]);
 
-                if (debit != 0)
-                    row["charge_loc"] = (decimal)row["debit"] * (decimal)row["charge_loc"] / 100;
-                else
-                    row["charge_loc"] = (decimal)row["credit"] * -1 * (decimal)row["charge_loc"] / 100;
-
-                var rowItem = row.ItemArray;
-                rowItem[10] = Math.Abs((decimal)rowItem[10]);
-
-                if (bDetail)
-                    copro_id = "";
-                var ref_cpt = Convertir.ToInt(row["ref_cpt"].ToString());
-                if (copro_id != row["ref_copro"].ToString())
-                {
-                    tableCondense.Rows.Add(rowItem);
-                    copro_id = row["ref_copro"].ToString();
-                    fournisseur = row["fournisseur"].ToString();
-                    nature_id = row["ref_nature"].ToString();
-                    base_repart = row["base_repart"].ToString();
+                    oldItem[8] = value;
+                    oldItem[9] = Convertir.ToDecimal(oldItem[9]) + Convertir.ToDecimal(rowItem[9]);
+                    oldItem[10] = Convertir.ToDecimal(oldItem[10]) + Convertir.ToDecimal(rowItem[10]);
+                    oldItem[11] = Convertir.ToDecimal(oldItem[11]) + Convertir.ToDecimal(rowItem[11]);
+                    tableCondense.Rows[current].ItemArray = oldItem;
                     row2Update = -1;
                 }
-                else if (fournisseur != row["fournisseur"].ToString())
+                else if (row2Update != -1)
                 {
-                    tableCondense.Rows.Add(rowItem);
-                    nature_id = row["ref_nature"].ToString();
-                    fournisseur = row["fournisseur"].ToString();
-                    base_repart = row["base_repart"].ToString();
-                    row2Update = -1;
-                }
-                else if (nature_id != row["ref_nature"].ToString() || !isCumulable(row["ref_nature"].ToString()))
-                {
-                    tableCondense.Rows.Add(rowItem);
-                    nature_id = row["ref_nature"].ToString();
-                    base_repart = row["base_repart"].ToString();
-                    row2Update = -1;
-                }
-                else if (base_repart != row["base_repart"].ToString())
-                {
-                    tableCondense.Rows.Add(rowItem);
-                    base_repart = row["base_repart"].ToString();
-                    row2Update = -1;
-                }
-                else
-                {
-                    var current = tableCondense.Rows.Count - 1;
-                    var oldItem = tableCondense.Rows[current].ItemArray;
-                    //                                    if (!IsBaseCompteur(base_repart))
-                    if (!IsBaseCompteur(oldItem[2].ToString()) && !IsBaseCompteur(base_repart))
+                    var oldRow = tableCondense.Rows[row2Update];
+                    if (oldRow["saisie_id"].ToString() != row["saisie_id"].ToString())
                     {
-                        oldItem[5] = ".";
-                        var value = Convertir.ToDecimal(oldItem[8]) + Convertir.ToDecimal(rowItem[8]);
-
-                        oldItem[8] = value;
-                        oldItem[9] = Convertir.ToDecimal(oldItem[9]) + Convertir.ToDecimal(rowItem[9]);
-                        oldItem[10] = Convertir.ToDecimal(oldItem[10]) + Convertir.ToDecimal(rowItem[10]);
-                        oldItem[11] = Convertir.ToDecimal(oldItem[11]) + Convertir.ToDecimal(rowItem[11]);
-                        tableCondense.Rows[current].ItemArray = oldItem;
                         row2Update = -1;
-                    }
-                    else if (row2Update != -1)
-                    {
-                        var oldRow = tableCondense.Rows[row2Update];
-                        if (oldRow["saisie_id"].ToString() != row["saisie_id"].ToString())
-                        {
-                            row2Update = -1;
-                            tableCondense.Rows.Add(rowItem);
-                        }
-                        //Console.WriteLine("..");
-                    }
-                }
-
-                if (IsBaseCompteur(base_repart))
-                {
-                    var bCumul = true;
-                    if (row2Update == -1)
-                    {
-                        row2Update = tableCondense.Rows.Count - 1;
-                        bCumul = false;
-                    }
-
-                    if (row2Update != -1 && bCumul)
-                    {
-                        var oldItem = tableCondense.Rows[row2Update].ItemArray;
-                        oldItem[7] = Convertir.ToDecimal(oldItem[7]) + Convertir.ToDecimal(rowItem[7]);
-                        oldItem[9] = Convertir.ToDecimal(oldItem[9]) + Convertir.ToDecimal(rowItem[9]);
-                        oldItem[10] = Convertir.ToDecimal(oldItem[10]) + Convertir.ToDecimal(rowItem[10]);
-                        oldItem[11] = Convertir.ToDecimal(oldItem[11]) + Convertir.ToDecimal(rowItem[11]);
-                        tableCondense.Rows[row2Update].ItemArray = oldItem;
-                    }
-
-                    double ancien = Convertir.ToFloat(row["ancien"].ToString());
-                    double nouveau = Convertir.ToFloat(row["nouveau"].ToString());
-                    if (nouveau != 0)
-                    {
-                        for (var i = 1; i < rowItem.Length; i++)
-                            rowItem[i] = null;
-                        rowItem[5] = string.Format("Cpt {2} : Ancien Index {0}   -   Nouvel Index {1} ", ancien,
-                            nouveau, ref_cpt);
                         tableCondense.Rows.Add(rowItem);
                     }
                 }
             }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.StackTrace);
-            MessageBox.Show(ex.Message);
+
+            if (IsBaseCompteur(base_repart))
+            {
+                var bCumul = true;
+                if (row2Update == -1)
+                {
+                    row2Update = tableCondense.Rows.Count - 1;
+                    bCumul = false;
+                }
+
+                if (row2Update != -1 && bCumul)
+                {
+                    var oldItem = tableCondense.Rows[row2Update].ItemArray;
+                    oldItem[7] = Convertir.ToDecimal(oldItem[7]) + Convertir.ToDecimal(rowItem[7]);
+                    oldItem[9] = Convertir.ToDecimal(oldItem[9]) + Convertir.ToDecimal(rowItem[9]);
+                    oldItem[10] = Convertir.ToDecimal(oldItem[10]) + Convertir.ToDecimal(rowItem[10]);
+                    oldItem[11] = Convertir.ToDecimal(oldItem[11]) + Convertir.ToDecimal(rowItem[11]);
+                    tableCondense.Rows[row2Update].ItemArray = oldItem;
+                }
+
+                double ancien = Convertir.ToFloat(row["ancien"].ToString());
+                double nouveau = Convertir.ToFloat(row["nouveau"].ToString());
+                if (nouveau != 0)
+                {
+                    for (var i = 1; i < rowItem.Length; i++)
+                        rowItem[i] = null;
+                    rowItem[5] = string.Format("Cpt {2} : Ancien Index {0}   -   Nouvel Index {1} ", ancien,
+                        nouveau, ref_cpt);
+                    tableCondense.Rows.Add(rowItem);
+                }
+            }
         }
 
         Console.WriteLine("---");
@@ -290,25 +282,18 @@ public partial class ReleveIndividuelsPrintForm : Form, ICommonChangedListener
 
     private void btnRapport_Click(object sender, EventArgs e)
     {
-        try
-        {
-            loadDataReleve();
-            table_soldes = OperationController.getController()
-                .getSoldesRelevesIndividuels(immeuble.id, dtDebut.Value, dtFin.Value);
-            table_appel_fond = OperationController.getController()
-                .getSoldesRelevesIndividuels(immeuble.id, dtDebut.Value, dtFin.Value, true);
-            solde_bidon = OperationController.getController().getSoldesBidon();
+        loadDataReleve();
+        table_soldes = OperationController.getController()
+            .getSoldesRelevesIndividuels(immeuble.id, dtDebut.Value, dtFin.Value);
+        table_appel_fond = OperationController.getController()
+            .getSoldesRelevesIndividuels(immeuble.id, dtDebut.Value, dtFin.Value, true);
+        solde_bidon = OperationController.getController().getSoldesBidon();
 
-            reportViewer1.LoadExplicitlySubReport("ReleveIndivDetailReport");
+        reportViewer1.LoadExplicitlySubReport("ReleveIndivDetailReport");
 
-            CreateReport(tbLot.Text);
+        CreateReport(tbLot.Text);
 
-            reportViewer1.RefreshReport();
-        }
-        catch (Exception ex)
-        {
-            ex.DumpWarnUserAndResume();
-        }
+        reportViewer1.RefreshReport();
     }
 
     private void CreateReport(string num_lot)

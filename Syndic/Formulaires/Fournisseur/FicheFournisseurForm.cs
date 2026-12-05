@@ -54,16 +54,9 @@ public partial class FicheFournisseurForm : Form
             if (!saveForm(true))
                 return;
 
-        try
-        {
-            var newEntite = controller.getEntite(where);
-            if (newEntite != null)
-                setFicheValues(newEntite);
-        }
-        catch (Exception)
-        {
-            MessageBox.Show(message);
-        }
+        var newEntite = controller.getEntite(where);
+        if (newEntite != null)
+            setFicheValues(newEntite);
     }
 
     private void btnQuit_Click(object sender, EventArgs e)

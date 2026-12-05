@@ -148,7 +148,7 @@ public partial class NouvelExerciceForm : Form
         catch (Exception ex)
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            ex.DumpWarnUserAndResume();
             return false;
         }
     }

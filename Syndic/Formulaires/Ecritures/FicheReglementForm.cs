@@ -345,10 +345,10 @@ public partial class FicheReglementForm : Form
                     tbCopro.Focus();
                 }
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
     }
@@ -440,10 +440,10 @@ public partial class FicheReglementForm : Form
             FillDatagridEcritures();
             tbCopro.Focus();
         }
-        catch (Exception ex)
+        catch
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
     }
 

@@ -509,46 +509,40 @@ public partial class ImprimerConvocationForm : Form
         if (!Directory.Exists(pathZip))
             Directory.CreateDirectory(pathZip);
         File.Delete(zipFile);
-        try
+        
+        foreach (DataRow row in table.Rows)
         {
-            foreach (DataRow row in table.Rows)
+            var lr = new ReportViewer();
+            var reference = row["reference"].ToString();
+            copros.Filter = $"reference = '{reference}'";
+            lr.LocalReport.DataSources.Add(new ReportDataSource("convocation", copros));
+            lr.LocalReport.ReportEmbeddedResource = "EspaceSyndic.Impressions.Convocations.ConvocationReport.rdlc";
+            lr.LocalReport.SetParameters(parameters);
+            var renderedBytes = lr.LocalReport.Render
+            (
+                "PDF",
+                @"<DeviceInfo><OutputFormat>PDF</OutputFormat><HumanReadablePDF>False</HumanReadablePDF></DeviceInfo>",
+                out _,
+                out _,
+                out _,
+                out _,
+                out _
+            );
+            var saveAs = $"{pathFile}\\convoc_{reference}.pdf";
+
+            using (var stream = new FileStream(saveAs, FileMode.Create, FileAccess.Write))
             {
-                var lr = new ReportViewer();
-                var reference = row["reference"].ToString();
-                copros.Filter = $"reference = '{reference}'";
-                lr.LocalReport.DataSources.Add(new ReportDataSource("convocation", copros));
-                lr.LocalReport.ReportEmbeddedResource = "EspaceSyndic.Impressions.Convocations.ConvocationReport.rdlc";
-                lr.LocalReport.SetParameters(parameters);
-                var renderedBytes = lr.LocalReport.Render
-                (
-                    "PDF",
-                    @"<DeviceInfo><OutputFormat>PDF</OutputFormat><HumanReadablePDF>False</HumanReadablePDF></DeviceInfo>",
-                    out _,
-                    out _,
-                    out _,
-                    out _,
-                    out _
-                );
-                var saveAs = $"{pathFile}\\convoc_{reference}.pdf";
-
-                using (var stream = new FileStream(saveAs, FileMode.Create, FileAccess.Write))
-                {
-                    stream.Write(renderedBytes, 0, renderedBytes.Length);
-                    stream.Close();
-                }
-
-                lr.Dispose();
+                stream.Write(renderedBytes, 0, renderedBytes.Length);
+                stream.Close();
             }
 
-            ZipFile.CreateFromDirectory(pathFile, zipFile);
-            foreach (var fname in Directory.GetFiles(pathFile, "*.*")) File.Delete(fname);
+            lr.Dispose();
+        }
 
-            MessageBox.Show(@"Export terminé");
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
+        ZipFile.CreateFromDirectory(pathFile, zipFile);
+        foreach (var fname in Directory.GetFiles(pathFile, "*.*")) File.Delete(fname);
+
+        MessageBox.Show(@"Export terminé");
 
         Cursor.Current = Cursors.Default;
     }

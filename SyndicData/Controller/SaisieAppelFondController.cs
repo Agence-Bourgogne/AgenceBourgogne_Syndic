@@ -87,7 +87,7 @@ public class SaisieAppelFondController : AbstractBaseController<SaisieAppelFondE
         }
         catch (NpgsqlException e)
         {
-            MessageBox.Show(e.Message);
+            e.DumpWarnUserAndResume();
             return null;
         }
 
@@ -258,10 +258,10 @@ public class SaisieAppelFondController : AbstractBaseController<SaisieAppelFondE
             trx.Commit();
             rc = true;
         }
-        catch (Exception ex)
+        catch
         {
             trx.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
 
         return rc;
@@ -315,10 +315,10 @@ public class SaisieAppelFondController : AbstractBaseController<SaisieAppelFondE
 
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
     }
@@ -386,10 +386,10 @@ public class SaisieAppelFondController : AbstractBaseController<SaisieAppelFondE
 
             trx?.Commit();
         }
-        catch (Exception ex)
+        catch
         {
             trx?.Rollback();
-            MessageBox.Show(ex.Message);
+            throw;
         }
     }
 

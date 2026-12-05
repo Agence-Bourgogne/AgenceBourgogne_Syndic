@@ -276,10 +276,10 @@ public partial class DetailFactureForm : DetailOperationForm
 
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
         }
         else if (DialogResult.No ==
@@ -328,10 +328,10 @@ public partial class DetailFactureForm : DetailOperationForm
 
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
 
             FillDataGridView();
@@ -363,10 +363,10 @@ public partial class DetailFactureForm : DetailOperationForm
                     throw new Exception("Facture");
                 trx.Commit();
             }
-            catch (Exception ex)
+            catch
             {
                 trx.Rollback();
-                MessageBox.Show(ex.Message);
+                throw;
             }
 
             FillDataGridView();

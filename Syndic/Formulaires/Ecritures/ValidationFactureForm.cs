@@ -19,9 +19,7 @@ public partial class ValidationFactureForm : Form
 
     private void ValidationFactureForm_Load(object sender, EventArgs e)
     {
-//            ControlsWindows.FillComboFromParams(cbType, "TYPE_VALIDATION", "nom");
         FillDataGrid();
-//            this.MinimumSize = this.MaximumSize = this.Size;
     }
 
     private void FillDataGrid()
@@ -62,9 +60,6 @@ public partial class ValidationFactureForm : Form
             cols["fournisseur_id"].Visible = false;
             cols["nature_id"].Visible = false;
             cols["liasse_id"].Visible = false;
-            //cols["immeuble_ref"].Visible = false;
-            //cols["nature_ref"].Visible = false;
-            //cols["fournisseur_ref"].Visible = false;
             cols["date_operation"].Visible = false;
             ControlsWindows.ToTitleCase(cols);
         }
@@ -77,7 +72,6 @@ public partial class ValidationFactureForm : Form
 
     private void dataGridViewLiasse_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
-        //Console.WriteLine("{0}:{1}", e.RowIndex, e.ColumnIndex);
         if (e.ColumnIndex == 0)
         {
             var row = dataGridViewLiasse.Rows[e.RowIndex];
@@ -89,7 +83,6 @@ public partial class ValidationFactureForm : Form
 
     private void btnValid_Click(object sender, EventArgs e)
     {
-//            bool bAllValide = true;
         var liasses = new List<string>();
 
         foreach (DataGridViewRow rowGrid in dataGridViewLiasse.Rows)
@@ -98,26 +91,16 @@ public partial class ValidationFactureForm : Form
                 {
                     var row = (DataRowView)rowGrid.DataBoundItem;
                     var liasse_id = row["id"].ToString();
-                    //if (!OperationController.getController().ValidateFacture(liasse_id))
-                    //{
-                    //    bAllValide = false;
-                    //    break;
-                    //}
                     liasses.Add(liasse_id);
                 }
 
         if (liasses.Count < 1)
             MessageBox.Show(@"Pas de liasse à valider");
         else if (OperationController.getController().ValidateFacture(liasses))
-            try
-            {
-                var form = new ImprimerListeFacturationForm(liasses);
-                form.ShowDialog();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
+        {
+            var form = new ImprimerListeFacturationForm(liasses);
+            form.ShowDialog();
+        }
 
         FillDataGrid();
     }
@@ -127,7 +110,6 @@ public partial class ValidationFactureForm : Form
         if (dataGridViewEcriture.SelectedRows.Count > 0)
         {
             var row = (DataRowView)dataGridViewEcriture.SelectedRows[0].DataBoundItem;
-//                Console.WriteLine(row["id"]);
             var form = new DetailFactureForm(row["id"].ToString());
             form.ShowDialog();
         }

@@ -87,24 +87,16 @@ public partial class ListeNatureForm : Form
     private void updateEditMode(bool bEdit)
     {
         dataGridView.AllowUserToAddRows = bEdit;
-        //            dataGridView.AllowUserToDeleteRows = bEdit;
         dataGridView.ReadOnly = !bEdit;
         BtnSave.Enabled = bEdit;
     }
 
     private void edition(NatureEntite entite)
     {
-        try
-        {
-            var form = new FicheNatureForm();
-            form.entite = entite;
-            form.ShowDialog();
-            dataGridView.DataSource = controller.GetList();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
+        var form = new FicheNatureForm();
+        form.entite = entite;
+        form.ShowDialog();
+        dataGridView.DataSource = controller.GetList();
     }
 
     private void dataGridView_KeyPress(object sender, KeyPressEventArgs e)

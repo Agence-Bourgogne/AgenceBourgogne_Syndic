@@ -91,9 +91,9 @@ public abstract class AbstractBaseEntite : IAuditable
                 else
                     field.SetValue(this, row[field.Name]);
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                Console.WriteLine(e.Message);
+                ex.DumpWarnUserAndResume();
             }
         }
 
@@ -251,7 +251,7 @@ public class UpdateField
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message + " => " + name);
+            ex.DumpWarnUserAndResume();
         }
     }
 }
