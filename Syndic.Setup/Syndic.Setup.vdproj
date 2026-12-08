@@ -15,13 +15,13 @@
     {
         "Entry"
         {
-        "MsmKey" = "8:_04825D7C4BA14DD2B2F0EEBCC6A61821"
+        "MsmKey" = "8:_846AFFF2772547F0B2FADBE5473A70BD"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_DDE3A6C6909E402BB85FD94D7335DFD5"
+        "MsmKey" = "8:_D8DB095BB3EC4EED9783E1F83408082E"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -130,30 +130,10 @@
         }
         "File"
         {
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_04825D7C4BA14DD2B2F0EEBCC6A61821"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D8DB095BB3EC4EED9783E1F83408082E"
             {
-            "SourcePath" = "8:..\\publish\\logo-ab2.ico"
+            "SourcePath" = "8:..\\Syndic\\logo-ab2.ico"
             "TargetName" = "8:logo-ab2.ico"
-            "Tag" = "8:"
-            "Folder" = "8:_180246FE8CFF440C962702ECD1CBD522"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DDE3A6C6909E402BB85FD94D7335DFD5"
-            {
-            "SourcePath" = "8:..\\publish\\SyndicApplication.exe"
-            "TargetName" = "8:SyndicApplication.exe"
             "Tag" = "8:"
             "Folder" = "8:_180246FE8CFF440C962702ECD1CBD522"
             "Condition" = "8:"
@@ -226,7 +206,7 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Gestion de Coproprietes"
-        "ProductCode" = "8:{FB615689-FA4A-2A99-391C-33B5534D0F9F}"
+        "ProductCode" = "8:{98EDAD85-324D-DFE6-4389-3124B5AFF573}"
         "PackageCode" = "8:{18F1ADAB-10CC-400F-A8B1-1EB3BE01BD14}"
         "UpgradeCode" = "8:{1BD31BC1-36CE-468B-A0F1-4C0BB16AFC83}"
         "AspNetVersion" = "8:4.0.30319.0"
@@ -234,7 +214,7 @@
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:3.0.0003"
+        "ProductVersion" = "8:3.0.0004"
         "Manufacturer" = "8:Atelier Logiciel Sandre"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -355,10 +335,10 @@
             "ShowCmd" = "3:1"
             "IconIndex" = "3:0"
             "Transitive" = "11:FALSE"
-            "Target" = "8:_DDE3A6C6909E402BB85FD94D7335DFD5"
+            "Target" = "8:_846AFFF2772547F0B2FADBE5473A70BD"
             "Folder" = "8:_A8BC671F0B334E8D9E26D1D64914F065"
             "WorkingFolder" = "8:_180246FE8CFF440C962702ECD1CBD522"
-            "Icon" = "8:_04825D7C4BA14DD2B2F0EEBCC6A61821"
+            "Icon" = "8:_D8DB095BB3EC4EED9783E1F83408082E"
             "Feature" = "8:"
             }
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_6FDBBE1A45064109B0B36921B75EBECA"
@@ -369,10 +349,10 @@
             "ShowCmd" = "3:1"
             "IconIndex" = "3:0"
             "Transitive" = "11:FALSE"
-            "Target" = "8:_DDE3A6C6909E402BB85FD94D7335DFD5"
+            "Target" = "8:_846AFFF2772547F0B2FADBE5473A70BD"
             "Folder" = "8:_02BE6A99962B43D3BFC626F350BE23D4"
             "WorkingFolder" = "8:_180246FE8CFF440C962702ECD1CBD522"
-            "Icon" = "8:_04825D7C4BA14DD2B2F0EEBCC6A61821"
+            "Icon" = "8:_D8DB095BB3EC4EED9783E1F83408082E"
             "Feature" = "8:"
             }
         }
@@ -774,10 +754,36 @@
         }
         "ProjectOutput"
         {
+            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_846AFFF2772547F0B2FADBE5473A70BD"
+            {
+            "SourcePath" = "8:..\\Syndic\\obj\\Debug\\net10.0-windows\\apphost.exe"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_180246FE8CFF440C962702ECD1CBD522"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            "ProjectOutputGroupRegister" = "3:1"
+            "OutputConfiguration" = "8:"
+            "OutputGroupCanonicalName" = "8:PublishItems"
+            "OutputProjectGuid" = "8:{D8B32ACF-AF80-4EE0-AC27-916CCCEF8824}"
+            "ShowKeyOutput" = "11:TRUE"
+            "PublishProfilePath" = "8:Properties\\PublishProfiles\\FolderProfile.pubxml"
+                "ExcludeFilters"
+                {
+                }
+            }
         }
     }
 }
-
-
-
 

@@ -222,73 +222,6 @@ if (Test-Path $objDir) {
 
 New-Item -ItemType Directory -Path $publishDir -Force | Out-Null
 
-# ============================================================
-# RESTORE
-# ============================================================
-
-Write-Host ""
-Write-Host "======================================"
-Write-Host "RESTORE WIN-X64"
-Write-Host "======================================"
-
-& dotnet restore $csproj `
-    --runtime $runtime `
-    --force
-
-if ($LASTEXITCODE -ne 0) {
-    throw "dotnet restore failed"
-}
-
-# ============================================================
-# BUILD
-# ============================================================
-
-Write-Host ""
-Write-Host "======================================"
-Write-Host "BUILD"
-Write-Host "======================================"
-
-& $msbuild $csproj `
-    /t:Build `
-    /p:Configuration=$configuration `
-    /p:RuntimeIdentifier=$runtime `
-    /p:SelfContained=true `
-    /p:RestoreIgnoreFailedSources=false
-
-if ($LASTEXITCODE -ne 0) {
-    throw "MSBuild build failed"
-}
-
-# ============================================================
-# PUBLISH
-# ============================================================
-
-Write-Host ""
-Write-Host "======================================"
-Write-Host "PUBLISH"
-Write-Host "======================================"
-
-& $msbuild $csproj `
-    /t:Publish `
-    /p:Configuration=$configuration `
-    /p:RuntimeIdentifier=$runtime `
-    /p:SelfContained=true `
-    /p:PublishSingleFile=true `
-    /p:IncludeNativeLibrariesForSelfExtract=true `
-    /p:DebugType=None `
-    /p:DebugSymbols=false `
-    /p:SatelliteResourceLanguages=fr `
-    /p:PublishDir="$publishDir\" `
-    /p:Restore=false
-
-if ($LASTEXITCODE -ne 0) {
-    throw "MSBuild publish failed"
-}
-
-# ============================================================
-# BUILD MSI
-# ============================================================
-
 Write-Host ""
 Write-Host "======================================"
 Write-Host "BUILD MSI"
@@ -298,10 +231,10 @@ Invoke-CommandChecked `
     -FilePath $devenv `
     -ArgumentList @(
         $solution,
-        "/Project",
-        "Syndic.Setup",
         "/Build",
-        "$configuration"
+        $configuration,
+        "/Project",
+        "Syndic.Setup"
     ) `
     -ErrorMessage "Setup build failed"
 
