@@ -30,7 +30,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Npgsql" Version="10.0.3" />
+		<PackageReference Include="Npgsql" Version="11.0.0" />
 		<PackageReference Include="NTwain" Version="3.7.6" />
 	</ItemGroup>
 

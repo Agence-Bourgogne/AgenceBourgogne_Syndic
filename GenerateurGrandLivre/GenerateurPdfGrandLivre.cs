@@ -12,47 +12,46 @@ public static class GenerateurPdfGrandLivre
     {
         try
         {
-            if(choiceRank == 0)
+            if (choiceRank == 0)
                 return await new BrowserFetcher().DownloadAsync();
 
-            string browserPath;
-
-            switch (choiceRank)
+            var browserPath = choiceRank switch
             {
-                case 1:
-                    browserPath = Path.Combine(
-                        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-                        "PuppeteerSharp");
-                    break;
-                case 2:
-                    browserPath = Path.Combine(
-                        Path.GetTempPath(),
-                        "PuppeteerSharp"
-                    );
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(choiceRank));
-            }
+                1 => Path.Combine(
+                    Environment.GetFolderPath(
+                        Environment.SpecialFolder.CommonApplicationData),
+                    "PuppeteerSharp"),
+
+                2 => Path.Combine(
+                    Path.GetTempPath(),
+                    "PuppeteerSharp"),
+
+                _ => throw new ArgumentOutOfRangeException(nameof(choiceRank))
+            };
 
             Directory.CreateDirectory(browserPath);
 
-            return await new BrowserFetcher(new BrowserFetcherOptions { Path = browserPath }).DownloadAsync();
-        }
-        catch (UnauthorizedAccessException outer)
-        {
-            if (choiceRank >= 2) throw;
+            var browserFetcher = new BrowserFetcher(
+                new BrowserFetcherOptions
+                {
+                    Path = browserPath
+                });
 
+            return await browserFetcher.DownloadAsync();
+        }
+        catch (UnauthorizedAccessException outer) when (choiceRank < 2)
+        {
             try
             {
                 return await DownloadBrowserInAllowedFolderAsync((ushort)(choiceRank + 1));
             }
-            catch (AggregateException inner)
-            {
-                throw new AggregateException([outer, ..inner.InnerExceptions]);
-            }
             catch (UnauthorizedAccessException inner)
             {
                 throw new AggregateException(outer, inner);
+            }
+            catch (AggregateException inner)
+            {
+                throw new AggregateException([outer, .. inner.InnerExceptions]);
             }
         }
     }
