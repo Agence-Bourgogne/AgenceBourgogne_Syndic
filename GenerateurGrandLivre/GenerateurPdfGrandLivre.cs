@@ -1,5 +1,6 @@
 ﻿using GrandLivre.Templates.Models;
 using PuppeteerSharp;
+using PuppeteerSharp.BrowserData;
 using PuppeteerSharp.Media;
 using SyndicData.Entites.ExerciceComptable;
 
@@ -7,16 +8,66 @@ namespace GenerateurGrandLivre;
 
 public static class GenerateurPdfGrandLivre
 {
+    private static async Task<InstalledBrowser> DownloadBrowserInAllowedFolderAsync(ushort choiceRank = 0)
+    {
+        try
+        {
+            if(choiceRank == 0)
+                return await new BrowserFetcher().DownloadAsync();
+
+            string browserPath;
+
+            switch (choiceRank)
+            {
+                case 1:
+                    browserPath = Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+                        "PuppeteerSharp");
+                    break;
+                case 2:
+                    browserPath = Path.Combine(
+                        Path.GetTempPath(),
+                        "PuppeteerSharp"
+                    );
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(choiceRank));
+            }
+
+            Directory.CreateDirectory(browserPath);
+
+            return await new BrowserFetcher(new BrowserFetcherOptions { Path = browserPath }).DownloadAsync();
+        }
+        catch (UnauthorizedAccessException outer)
+        {
+            if (choiceRank >= 2) throw;
+
+            try
+            {
+                return await DownloadBrowserInAllowedFolderAsync((ushort)(choiceRank + 1));
+            }
+            catch (AggregateException inner)
+            {
+                throw new AggregateException([outer, ..inner.InnerExceptions]);
+            }
+            catch (UnauthorizedAccessException inner)
+            {
+                throw new AggregateException(outer, inner);
+            }
+        }
+    }
+
     public static async Task GénérerDansAsync(
         DirectoryInfo directory, 
         IEnumerable<IExerciceComptableExportable> exercicesComptables,
         IProgress<int> progress)
     {
-        await new BrowserFetcher().DownloadAsync();
+        var revisionInfo = await DownloadBrowserInAllowedFolderAsync();
 
         await using var browser = await Puppeteer.LaunchAsync(new LaunchOptions
         {
-            Headless = true
+            Headless = true,
+            ExecutablePath = revisionInfo.GetExecutablePath()
         });
 
         var générateurHtml = new GenerateurHtmlGrandLivre();
