@@ -83,48 +83,78 @@ public class FindCoproprietaireForm : FindStdForm
         // 
         // panel1
         // 
-        panel1.Location = new Point(12, 410);
-        panel1.Size = new Size(553, 35);
+        panel1.Location = new Point(0, 485);
+        panel1.Margin = new Padding(5, 3, 5, 3);
+        panel1.Size = new Size(673, 40);
         // 
         // cancel
         // 
-        cancel.Location = new Point(296, 5);
+        cancel.Location = new Point(345, 6);
+        cancel.Margin = new Padding(5, 3, 5, 3);
+        cancel.Size = new Size(103, 31);
         // 
         // valid
         // 
-        valid.Location = new Point(213, 5);
+        valid.Location = new Point(248, 6);
+        valid.Margin = new Padding(5, 3, 5, 3);
+        valid.Size = new Size(103, 31);
+        // 
+        // label1
+        // 
+        label1.Location = new Point(16, 12);
+        label1.Margin = new Padding(5, 0, 5, 0);
+        // 
+        // tbRef
+        // 
+        tbRef.Location = new Point(103, 8);
+        tbRef.Margin = new Padding(5, 3, 5, 3);
+        tbRef.Size = new Size(108, 23);
         // 
         // tbNom
         // 
+        tbNom.Location = new Point(287, 8);
+        tbNom.Margin = new Padding(5, 3, 5, 3);
         tbNom.ScrollBars = ScrollBars.Vertical;
+        tbNom.Size = new Size(210, 23);
+        // 
+        // label2
+        // 
+        label2.Location = new Point(239, 12);
+        label2.Margin = new Padding(5, 0, 5, 0);
         // 
         // btnEnter
         // 
-        btnEnter.Size = new Size(0, 23);
+        btnEnter.Location = new Point(392, 6);
+        btnEnter.Margin = new Padding(5, 3, 5, 3);
+        btnEnter.Size = new Size(0, 27);
         // 
         // tbGerant
         // 
-        tbGerant.Location = new Point(428, 6);
+        tbGerant.Location = new Point(499, 7);
+        tbGerant.Margin = new Padding(4, 3, 4, 3);
         tbGerant.Name = "tbGerant";
-        tbGerant.Size = new Size(137, 20);
+        tbGerant.Size = new Size(159, 23);
         tbGerant.TabIndex = 5;
         tbGerant.TextChanged += tbGerant_TextChanged;
         // 
         // label3
         // 
         label3.AutoSize = true;
-        label3.Location = new Point(383, 9);
+        label3.Location = new Point(447, 10);
+        label3.Margin = new Padding(4, 0, 4, 0);
         label3.Name = "label3";
-        label3.Size = new Size(39, 13);
+        label3.Size = new Size(42, 15);
         label3.TabIndex = 4;
         label3.Text = "Gérant";
         // 
         // FindCoproprietaireForm
         // 
-        AutoScaleDimensions = new SizeF(6F, 13F);
-        ClientSize = new Size(577, 455);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoSize = true;
+        ClientSize = new Size(673, 525);
         Controls.Add(tbGerant);
         Controls.Add(label3);
+        Margin = new Padding(5, 3, 5, 3);
         Name = "FindCoproprietaireForm";
         Controls.SetChildIndex(panel1, 0);
         Controls.SetChildIndex(label1, 0);
