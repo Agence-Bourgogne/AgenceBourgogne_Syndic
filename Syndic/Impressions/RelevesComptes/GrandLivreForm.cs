@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -11,6 +12,8 @@ namespace EspaceSyndic.Impressions.RelevesComptes;
 [UsedImplicitly(ImplicitUseKindFlags.InstantiatedWithFixedConstructorSignature)]
 public partial class GrandLivreForm : Form
 {
+    private const string ReferenceColumnName = "reference";
+
     public GrandLivreForm()
     {
         InitializeComponent();
@@ -18,11 +21,13 @@ public partial class GrandLivreForm : Form
         anneeMinimale.ValueChanged += AnneeMinimaleValueChanged;
         anneeMaximale.ValueChanged += AnneeMaximaleValueChanged;
 
+        exercices.Columns.Add(ReferenceColumnName, "Référence");
         exercices.Columns.Add("immeuble", "Immeuble");
         exercices.Columns.Add("exercice", "Exercice");
         exercices.Columns.Add("debut_exercice", "Début de l'exercice");
         exercices.Columns.Add("fin_exercice", "Fin de l'exercice");
 
+        exercices.AllowUserToOrderColumns = true;
         exercices.AllowUserToAddRows = false;
         exercices.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         exercices.MultiSelect = true;
@@ -79,13 +84,16 @@ public partial class GrandLivreForm : Form
         foreach (var exerciceComptable in data)
         {
             var rowIndex = exercices.Rows.Add(
+                exerciceComptable.ReferenceImmeuble,
                 exerciceComptable.NomImmeuble,
-                exerciceComptable.Reference,
+                exerciceComptable.ReferenceExercice,
                 exerciceComptable.DateDebut,
                 exerciceComptable.DateFin);
 
             exercices.Rows[rowIndex].Tag = exerciceComptable;
         }
+
+        exercices.Sort(exercices.Columns[ReferenceColumnName]!, ListSortDirection.Ascending);
     }
 
     private bool TryPickFolderWithLegacyFallback([CanBeNull] out DirectoryInfo dossier, bool useFallbackDialog = false)

@@ -6,7 +6,8 @@ internal class RandomExerciceComptableExportable : IExerciceComptableExportable
 {
     public RandomExerciceComptableExportable()
     {
-        Reference = Guid.NewGuid().ToString();
+        ReferenceExercice = Guid.NewGuid().ToString();
+        ReferenceImmeuble = Guid.NewGuid().ToString();
         NomImmeuble = Guid.NewGuid().ToString();
         AdresseImmeuble = Guid.NewGuid().ToString();
 
@@ -15,11 +16,12 @@ internal class RandomExerciceComptableExportable : IExerciceComptableExportable
         DateFin = DateDebut.AddYears(1);
     }
 
-    public string FactoryDisplayNameOfExercice() => Reference;
+    public string FactoryDisplayNameOfExercice() => ReferenceExercice;
 
-    public string Reference { get; }
+    public string ReferenceExercice { get; }
     public DateOnly DateDebut { get; }
     public DateOnly DateFin { get; }
+    public string ReferenceImmeuble { get; }
     public string NomImmeuble { get; }
     public string AdresseImmeuble { get; }
     public IEnumerable<CompteComptable> FetchComptesComptables() => [];

@@ -31,6 +31,6 @@ internal class GenerateurHtmlGrandLivre
 
         return new Exercice(
             new Copropriete(exerciceComptable.NomImmeuble, exerciceComptable.AdresseImmeuble), 
-            exerciceComptable.DateDebut, exerciceComptable.DateFin, exerciceComptable.Reference, comptesComptables, relevéBancaire);
+            exerciceComptable.DateDebut, exerciceComptable.DateFin, exerciceComptable.ReferenceExercice, comptesComptables, relevéBancaire);
     }
 }

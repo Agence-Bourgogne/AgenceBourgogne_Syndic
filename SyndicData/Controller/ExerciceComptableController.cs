@@ -44,6 +44,7 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
                    select
                        e.id as id_exercice,
                        i.nom AS nom_immeuble,
+                       i.reference AS reference_immeuble,
                        CONCAT_WS(' ', i.rue, i.codepostal, i.ville) AS adresse_immeuble,
                        e.reference AS reference_exercice,
                        e.date_deb,
@@ -52,7 +53,8 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
                    join agence.immeuble i on i.id = e.immeuble_id
                    where e.date_deb <= @date_maximale
                      and e.date_fin >= @date_minimale
-                     and e.statut != @statut
+                     and e.statut != @statut_exercice_supprime
+                     and i.statut != @statut_immeuble_desactive
                    order by e.date_deb
                    """;
 
@@ -60,7 +62,8 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
         {
             new("@date_minimale", dateMinimale),
             new("@date_maximale", dateMaximale),
-            new("@statut", (int)GlobalConstantes.StatutExercice.Supprime)
+            new("@statut_exercice_supprime", (int)GlobalConstantes.StatutExercice.Supprime),
+            new("@statut_immeuble_desactive", (int)GlobalConstantes.StatutData.Supprime)
         };
 
         var table = getResultSQL(cmd, parameters);
@@ -69,6 +72,7 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
             .AsEnumerable()
             .Select(row => new ExerciceComptableSelector(
                 (string) row["id_exercice"],
+                (string) row["reference_immeuble"],
                 (string) row["nom_immeuble"],
                 (string) row["adresse_immeuble"],
                 (string) row["reference_exercice"],

@@ -12,6 +12,7 @@ public class ExerciceComptableSelector : IExerciceComptableExportable
     public ExerciceComptableSelector(
         string idExercice,
         string referenceImmeuble, 
+        string nomImmeuble, 
         string adresseImmeuble,
         string referenceExercice,
         DateOnly dateDebutExercice, 
@@ -22,16 +23,18 @@ public class ExerciceComptableSelector : IExerciceComptableExportable
         _controller = controller;
         DateDebut = dateDebutExercice;
         DateFin = dateFinExercice;
-        Reference = referenceExercice;
-        NomImmeuble = referenceImmeuble;
+        ReferenceExercice = referenceExercice;
+        NomImmeuble = nomImmeuble;
         AdresseImmeuble = adresseImmeuble;
+        ReferenceImmeuble = referenceImmeuble;
     }
 
     public string FactoryDisplayNameOfExercice() => $"{NomImmeuble} du {DateDebut:O} au {DateFin:O}";
 
-    public string Reference { get; }
+    public string ReferenceExercice { get; }
     public DateOnly DateDebut { get; }
     public DateOnly DateFin { get; }
+    public string ReferenceImmeuble { get; }
     public string NomImmeuble { get; }
     public string AdresseImmeuble { get; }
     public IEnumerable<CompteComptable> FetchComptesComptables() => _controller.FetchComptesComptablesFor(_idExercice);
