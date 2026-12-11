@@ -61,17 +61,13 @@ public partial class ImprimerAppelDeFondForm : Form
         dataGridView.ClearSelection();
     }
 
-    private void CreateReport(string num_lot = "")
+    private void CreateReport(string numLot)
     {
         var saisie = saisie_id;
         if (dataGridView.SelectedRows.Count > 0)
         {
             var row = (DataRowView)dataGridView.SelectedRows[0].DataBoundItem;
-            if (!row["liasse_id"].ToString().StartsWith("Reprise"))
-                saisie = row["id"].ToString();
-            else
-                saisie = "";
-            Console.WriteLine(saisie_id);
+            saisie = !row["liasse_id"].ToString().StartsWith("Reprise") ? row["id"].ToString() : "";
         }
 
         dataGridView.Visible = false;
@@ -79,9 +75,10 @@ public partial class ImprimerAppelDeFondForm : Form
         var commentaire = tbText.Text;
         if (commentaire == "")
             commentaire = " ";
-        if (num_lot != "")
+
+        if (numLot != "")
         {
-            var lot = LotDescriptionController.getController().getLotFromReference(immeuble.id, num_lot);
+            var lot = LotDescriptionController.getController().getLotFromReference(immeuble.id, numLot);
             if (lot == null)
             {
                 MessageBox.Show(@"Lot Invalide");
@@ -89,8 +86,8 @@ public partial class ImprimerAppelDeFondForm : Form
             }
         }
 
-        var hdr_descr = ParametresDB.getParam1("IMPRESSION", "HEADER_DESCRIPTION");
-        var hdr_agence = ParametresDB.getParam1("IMPRESSION", "HEADER_AGENCE");
+        var hdrDescr = ParametresDB.getParam1("IMPRESSION", "HEADER_DESCRIPTION");
+        var hdrAgence = ParametresDB.getParam1("IMPRESSION", "HEADER_AGENCE");
 
         var parameters = new ReportParameter[]
         {
@@ -98,13 +95,14 @@ public partial class ImprimerAppelDeFondForm : Form
             new("DateAppel", dtEntete.Value.ToShortDateString()),
             new("seuil", ParametresDB.getParam1("APPEL DE FOND", "SEUIL")),
             new("appel_delai_payer", ParametresDB.getParam1("IMPRESSION", "APPEL_DELAI_PAYER")),
-            new("Header_Description", hdr_descr),
-            new("Header_Agence", hdr_agence),
+            new("Header_Description", hdrDescr),
+            new("Header_Agence", hdrAgence),
             new("TexteDate", immeuble.texte_date)
         };
+
         reportViewer1.LocalReport.SetParameters(parameters);
         immeubleSource.DataSource = ImmeubleController.getController()
-            .GetDescriptionCoproprietairesImmeubleAF(immeuble.id, num_lot, false, saisie);
+            .GetDescriptionCoproprietairesImmeubleAF(immeuble.id, numLot, false, saisie);
         immeubleSource.Filter = "";
         immeublecoproBindingSource.DataSource = immeubleSource;
         reportViewer1.RefreshReport();
@@ -113,14 +111,28 @@ public partial class ImprimerAppelDeFondForm : Form
 
     private void SubreportProcessingEventHandler(object sender, SubreportProcessingEventArgs e)
     {
-        var immeuble_id = e.Parameters[0].Values[0];
-        var coproprietaire_id = e.Parameters[3].Values[0];
-        var source = OperationController.getController()
-            .getCoproprietaireOperation(immeuble_id, coproprietaire_id, dtDeb.Value, dtFin.Value);
+        var immeubleId = e.Parameters[0].Values[0];
+        var coproprietaireId = e.Parameters[3].Values[0];
+
+        var operations = OperationController.getController()
+            .getCoproprietaireOperation(
+                immeubleId,
+                coproprietaireId,
+                dtDeb.Value,
+                dtFin.Value);
+
+        var table = (DataTable)immeubleSource.DataSource;
+        var coproTable = table!.Clone();
+
+        foreach (DataRow row in table.Rows)
+        {
+            if (row["copro_id"].ToString() == coproprietaireId)
+                coproTable.ImportRow(row);
+        }
+
         e.DataSources.Clear();
-        e.DataSources.Add(new ReportDataSource("operation", source));
-        immeubleSource.Filter = $"copro_id = '{coproprietaire_id}'";
-        e.DataSources.Add(new ReportDataSource("immeuble_copro", immeubleSource));
+        e.DataSources.Add(new ReportDataSource("operation", operations));
+        e.DataSources.Add(new ReportDataSource("immeuble_copro", coproTable));
     }
 
     private void lblImmeuble_Click(object sender, EventArgs e)
