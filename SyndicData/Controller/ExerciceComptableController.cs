@@ -53,17 +53,15 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
                    join agence.immeuble i on i.id = e.immeuble_id
                    where e.date_deb <= @date_maximale
                      and e.date_fin >= @date_minimale
-                     and e.statut != @statut_exercice_supprime
-                     and i.statut != @statut_immeuble_desactive
+                     and e.statut != {(int)GlobalConstantes.StatutExercice.Supprime}
+                     and i.statut != {(int)GlobalConstantes.StatutData.Supprime}
                    order by e.date_deb
                    """;
 
         var parameters = new List<NpgsqlParameter>
         {
             new("@date_minimale", dateMinimale),
-            new("@date_maximale", dateMaximale),
-            new("@statut_exercice_supprime", (int)GlobalConstantes.StatutExercice.Supprime),
-            new("@statut_immeuble_desactive", (int)GlobalConstantes.StatutData.Supprime)
+            new("@date_maximale", dateMaximale)
         };
 
         var table = getResultSQL(cmd, parameters);
@@ -89,7 +87,7 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
     {
         const string natureSoldeBilan = "140";
 
-        const string coproprietairesQuery =
+        var coproprietairesQuery =
             $"""
              SELECT
              c.id,
@@ -98,14 +96,15 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
              c.prenom,
              COALESCE(SUM(
              CASE
-             WHEN n.reference = '{natureSoldeBilan}' THEN o.credit - o.debit
+             WHEN n.reference = '{natureSoldeBilan}'
+             THEN o.credit - o.debit
              ELSE 0
              END
              ), 0) AS solde_anterieur,
              e.date_deb AS date_debut_exercice
              FROM agence.coproprietaire c
              INNER JOIN agence.operation o
-             ON o.coproprietaire_id = c.id
+             ON (o.coproprietaire_id = c.id AND o.statut != {(int)GlobalConstantes.StatutData.Supprime})
              INNER JOIN agence.exercice_comptable e
              ON e.id = @exercice_id
              LEFT JOIN agence.nature n
@@ -113,6 +112,7 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
              WHERE o.immeuble_id = e.immeuble_id
              AND o.date_reference >= e.date_deb
              AND o.date_reference <= e.date_fin
+             AND c.statut != {(int)GlobalConstantes.StatutData.Supprime}
              GROUP BY c.id, c.reference, c.nom, c.prenom, e.date_deb
              ORDER BY c.reference
              """;
@@ -135,7 +135,7 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
             ))
             .ToList();
 
-        const string operationsQuery =
+        var operationsQuery =
             $"""
              SELECT o.coproprietaire_id as coproprietaire_id, o.date_reference, o.libelle, o.debit, o.credit, sr.emetteur as tiers
              FROM agence.operation o
@@ -147,6 +147,7 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
              AND n.reference != '{natureSoldeBilan}'
              AND o.date_reference >= e.date_deb
              AND o.date_reference <= e.date_fin
+             AND o.statut != {(int)GlobalConstantes.StatutData.Supprime}
              AND sf.id IS NULL
              ORDER BY o.date_reference
              """;
@@ -191,8 +192,8 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
 
     private CompteCopropriete[] FetchOpérationsCopropriété(string idExercice)
     {
-        const string operationsQuery =
-            """
+        var operationsQuery =
+            $"""
              SELECT 
              sf.date_reference, 
              sf.libelle, 
@@ -209,6 +210,7 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
              LEFT JOIN agence.fournisseur f ON sf.fournisseur_id = f.id
              LEFT JOIN agence.reglement_facture rf ON sf.id = rf.facture_id
              WHERE sf.immeuble_id = e.immeuble_id
+             AND sf.statut != {(int)GlobalConstantes.StatutData.Supprime}
              AND sf.date_reference >= e.date_deb
              AND sf.date_reference <= e.date_fin
              ORDER BY sf.numero_operation
@@ -261,7 +263,7 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
 
                 return new CompteCopropriete(compte.Key.nature_ref, compte.Key.nature_nom, orderedByDate, new Solde(dateSolde, -solde));
             })
-            .OrderBy(compte => compte.IdentifiantCompte)
+            .OrderBy(compte => compte.IdentifiantCompte, StringComparer.Ordinal)
             .ToArray(); 
         
         return operationsCopropriété;
