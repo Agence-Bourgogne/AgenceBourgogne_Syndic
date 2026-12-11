@@ -286,7 +286,7 @@ public static class BaseApplication
 
             var dir = Path.GetDirectoryName(outputFile);
             if (!Directory.Exists(dir))
-                Directory.CreateDirectory(dir);
+                Directory.CreateDirectory(dir!);
             doc.SaveAs(outputFile);
         }
         catch (Exception ex)

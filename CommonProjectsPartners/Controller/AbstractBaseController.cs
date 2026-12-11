@@ -10,7 +10,7 @@ using MessageBox = System.Windows.Forms.MessageBox;
 
 namespace CommonProjectsPartners.Controller;
 
-public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBaseEntite, new()
+public abstract class AbstractBaseController<TEntite> where TEntite : AbstractBaseEntite, new()
 {
     public static NpgsqlConnection cnx;
 
@@ -98,14 +98,14 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         return table;
     }
 
-    public List<TENTITE> GetListEntite()
+    public List<TEntite> GetListEntite()
     {
         var table = GetList();
-        var list = new List<TENTITE>();
+        var list = new List<TEntite>();
 
         foreach (DataRow row in table.Rows)
         {
-            var entite = new TENTITE();
+            var entite = new TEntite();
             entite.setValues(row);
             list.Add(entite);
         }
@@ -156,7 +156,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
             {
                 foreach (DataRow row in changes.Rows)
                 {
-                    var entite = new TENTITE();
+                    var entite = new TEntite();
                     if (row.RowState is DataRowState.Added or DataRowState.Modified)
                     {
                         entite.setValues(row);
@@ -177,20 +177,20 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         return true;
     }
 
-    public TENTITE getEntiteById(string id)
+    public TEntite getEntiteById(string id)
     {
         return getEntiteFromField("id", id);
     }
 
-    public TENTITE getEntiteFromField(string field, string value)
+    public TEntite getEntiteFromField(string field, string value)
     {
         return getEntite($" where {field} = @value",
             [new NpgsqlParameter("@value", value)]);
     }
 
-    public TENTITE getEntite(string where, List<NpgsqlParameter> parameters = null)
+    public TEntite getEntite(string where, List<NpgsqlParameter> parameters = null)
     {
-        var entite = default(TENTITE);
+        var entite = default(TEntite);
         var cmd = $"select * from {getSchemaTable()} {where} limit 1";
         var adapter = new NpgsqlDataAdapter();
         if (cnx == null)
@@ -207,7 +207,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         if (table.Rows.Count > 0)
         {
             var row = table.Rows[0];
-            entite = new TENTITE();
+            entite = new TEntite();
             entite.setValues(row);
             return entite;
         }
@@ -232,7 +232,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         return table;
     }
 
-    public bool InsertOrUpdate(TENTITE entite)
+    public bool InsertOrUpdate(TEntite entite)
     {
         return doInsertOrUpdate(entite);
     }
@@ -242,7 +242,7 @@ public abstract class AbstractBaseController<TENTITE> where TENTITE : AbstractBa
         return true;
     }
 
-    public bool doInsertOrUpdate(TENTITE entite)
+    public bool doInsertOrUpdate(TEntite entite)
     {
         var rc = false;
 

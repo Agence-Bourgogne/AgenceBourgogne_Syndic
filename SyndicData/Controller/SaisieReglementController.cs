@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Windows.Forms;
 using CommonProjectsPartners.Controller;
 using CommonProjectsPartners.Utils;
 using Npgsql;
@@ -21,7 +20,6 @@ public class SaisieReglementController : AbstractBaseController<SaisieReglementE
 
     public static SaisieReglementController getController()
     {
-        //return new SaisieReglementController();
         return controller;
     }
 
@@ -305,7 +303,7 @@ public class SaisieReglementController : AbstractBaseController<SaisieReglementE
             rc = true;
             trx.Commit();
         }
-        catch (Exception ex)
+        catch
         {
             trx.Rollback();
             throw;

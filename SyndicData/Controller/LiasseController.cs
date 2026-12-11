@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Data;
-using System.Windows.Forms;
 using CommonProjectsPartners.Controller;
 using CommonProjectsPartners.Utils;
 using Npgsql;

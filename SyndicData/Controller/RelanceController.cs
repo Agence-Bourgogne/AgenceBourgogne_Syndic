@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
 using CommonProjectsPartners.Utils;
 using SyndicData.Common;
 using SyndicData.Entites;

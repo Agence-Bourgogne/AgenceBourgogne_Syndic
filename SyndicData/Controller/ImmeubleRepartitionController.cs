@@ -13,7 +13,6 @@ namespace SyndicData.Controller;
 public class ImmeubleRepartitionController : AbstractBaseController<ImmeubleRepartitionEntite>
 {
     private static readonly ImmeubleRepartitionController controller = new();
-    public string specific_schema = "";
 
     public override string getTable()
     {
@@ -78,7 +77,6 @@ public class ImmeubleRepartitionController : AbstractBaseController<ImmeubleRepa
     public bool SaveRepartitionImmeuble(ImmeubleEntite immeuble_entite, DataGridView grid)
     {
         bool rc;
-        specific_schema = immeuble_entite.reference;
 
         var cnx = Database.GetInstance();
         var trx = cnx.BeginTransaction();
