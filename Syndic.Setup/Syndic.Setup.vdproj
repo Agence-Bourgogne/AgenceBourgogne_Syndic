@@ -206,15 +206,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Gestion de Coproprietes"
-        "ProductCode" = "8:{BE635049-C8EA-0993-A224-7CE9C13ED292}"
-        "PackageCode" = "8:{694F4867-5AB0-42A0-8E37-65A6133A342E}"
+        "ProductCode" = "8:{7E5A1C00-673C-424B-8C25-B968896CF9A5}"
+        "PackageCode" = "8:{3E999DC8-A8E5-4B09-B778-3BDBFAA106C5}"
         "UpgradeCode" = "8:{1BD31BC1-36CE-468B-A0F1-4C0BB16AFC83}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:4.0.0000"
+        "ProductVersion" = "8:5.0.0000"
         "Manufacturer" = "8:Atelier Logiciel Sandre"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -756,7 +756,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_846AFFF2772547F0B2FADBE5473A70BD"
             {
-            "SourcePath" = "8:..\\Syndic\\obj\\Debug\\net10.0-windows\\apphost.exe"
+            "SourcePath" = "8:..\\Syndic\\obj\\Debug\\net10.0-windows\\win-x64\\apphost.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_180246FE8CFF440C962702ECD1CBD522"
@@ -786,4 +786,3 @@
         }
     }
 }
-
