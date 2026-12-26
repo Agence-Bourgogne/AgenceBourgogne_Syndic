@@ -35,7 +35,7 @@ public record CompteCopropriete : CompteComptable
         Solde soldeCopropriete) : base(
         identifiantComptable?.ToString() ?? "N° COMPTE NON RENSEIGNE", 
         nom, 
-        operations.Append(new OperationSurCompte(soldeCopropriete.Date, "SOLDE COPROPRIETE", 
+        operations.Append(new OperationSurCompte(soldeCopropriete.Date, "Total", 
             null, 
             soldeCopropriete.Montant)))
     {

@@ -69,7 +69,7 @@
                         var representationSoldeCrediteur = soldeCompte >= 0 ? soldeCompte.ToInsecableCurrency() : string.Empty;
 
                         <tr>
-                                <td>@operation.Date.ToString(dateFormat)</td>
+                            <td>@operation.Date.ToString(dateFormat)</td>
                             <td>@operation.Libelle</td>
                             <td>@operation.Tiers</td>
                             <td class="montant">@representationDebit</td>

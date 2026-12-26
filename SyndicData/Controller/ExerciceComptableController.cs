@@ -407,57 +407,60 @@ public class ExerciceComptableController : AbstractBaseController<ExerciceCompta
     public IEnumerable<OperationSurCompte> FetchReleveBancaireFor(string idExercice)
     {
 
-        const string releveBancaireQuery = $"""
-                                            (SELECT 
-                                            e.date_deb as date, 
-                                            o.libelle, 
-                                            -(o.debit) AS montant,
-                                            n.reference AS nature,
-                                            'Banque' AS tiers
-                                            FROM agence.operation o
-                                            INNER JOIN agence.exercice_comptable e ON e.id = @exercice_id
-                                            LEFT JOIN agence.nature n ON o.nature_id = n.id
-                                            WHERE o.immeuble_id = e.immeuble_id
-                                            AND o.date_reference >= e.date_deb
-                                            AND o.date_reference <= e.date_fin
-                                            and n.reference = '{NatureSoldeBancaire}'
-                                            limit 1)
+        var releveBancaireQuery = $"""
+                                   (SELECT 
+                                   e.date_deb as date, 
+                                   o.libelle, 
+                                   -(o.debit) AS montant,
+                                   n.reference AS nature,
+                                   'Banque' AS tiers
+                                   FROM agence.operation o
+                                   INNER JOIN agence.exercice_comptable e ON e.id = @exercice_id
+                                   LEFT JOIN agence.nature n ON o.nature_id = n.id
+                                   WHERE o.immeuble_id = e.immeuble_id
+                                   AND o.date_reference >= e.date_deb
+                                   AND o.date_reference <= e.date_fin
+                                   and n.reference = '{NatureSoldeBancaire}'
+                                   AND o.statut != {(int)GlobalConstantes.StatutData.Supprime}
+                                   limit 1)
 
-                                            UNION
+                                   UNION
 
-                                            (SELECT 
-                                            sf.date_reference as date, 
-                                            sf.libelle, 
-                                            sf.montant AS montant,
-                                            n.reference AS nature,
-                                            f.nom AS tiers
-                                            FROM agence.saisie_facture sf
-                                            INNER JOIN agence.exercice_comptable e ON e.id = @exercice_id
-                                            LEFT JOIN agence.nature n ON sf.nature_id = n.id
-                                            LEFT JOIN agence.fournisseur f ON sf.fournisseur_id = f.id
-                                            WHERE sf.immeuble_id = e.immeuble_id
-                                            AND sf.date_reference >= e.date_deb
-                                            AND sf.date_reference <= e.date_fin
-                                            and n.reference != '140')
+                                   (SELECT 
+                                   sf.date_reference as date, 
+                                   sf.libelle, 
+                                   sf.montant AS montant,
+                                   n.reference AS nature,
+                                   f.nom AS tiers
+                                   FROM agence.saisie_facture sf
+                                   INNER JOIN agence.exercice_comptable e ON e.id = @exercice_id
+                                   LEFT JOIN agence.nature n ON sf.nature_id = n.id
+                                   LEFT JOIN agence.fournisseur f ON sf.fournisseur_id = f.id
+                                   WHERE sf.immeuble_id = e.immeuble_id
+                                   AND sf.date_reference >= e.date_deb
+                                   AND sf.date_reference <= e.date_fin
+                                   AND sf.statut != {(int)GlobalConstantes.StatutData.Supprime}
+                                   and n.reference != '140')
 
-                                            union
+                                   union
 
-                                            (select 
-                                            sr.date_reference as date,
-                                            sr.libelle,
-                                            -(sr.montant) as montant,
-                                            n.reference AS nature,
-                                            CONCAT(cp.nom, ' ', cp.prenom) as tiers
-                                            from agence.saisie_reglement sr 
-                                            INNER JOIN agence.exercice_comptable e ON e.id = @exercice_id
-                                            LEFT JOIN agence.nature n ON sr.nature_id = n.id
-                                            LEFT JOIN agence.coproprietaire cp ON sr.coproprietaire_id  = cp.id
-                                            WHERE sr.immeuble_id = e.immeuble_id
-                                            AND sr.date_reference >= e.date_deb
-                                            AND sr.date_reference <= e.date_fin)
+                                   select 
+                                   sr.date_reference as date,
+                                   sr.libelle,
+                                   -(sr.montant) as montant,
+                                   n.reference AS nature,
+                                   CONCAT(cp.nom, ' ', cp.prenom) as tiers
+                                   from agence.saisie_reglement sr 
+                                   INNER JOIN agence.exercice_comptable e ON e.id = @exercice_id
+                                   LEFT JOIN agence.nature n ON sr.nature_id = n.id
+                                   LEFT JOIN agence.coproprietaire cp ON sr.coproprietaire_id  = cp.id
+                                   WHERE sr.immeuble_id = e.immeuble_id
+                                   AND sr.date_reference >= e.date_deb
+                                   AND sr.date_reference <= e.date_fin
+                                   AND sr.statut != {(int)GlobalConstantes.StatutData.Supprime}
 
-                                            ORDER BY date
-                                            """;
+                                   ORDER BY date
+                                   """;
 
 
         var parameters = new List<NpgsqlParameter>
